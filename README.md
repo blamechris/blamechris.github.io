@@ -4,9 +4,7 @@ Personal portfolio site, served at [www.blamechris.com](https://www.blamechris.c
 
 ## ARchery
 
-Play [ARchery](https://www.blamechris.com/archery/) at `/archery/`.
-
-To refresh the game, build the approved game release with `--base=/archery/` into a separate output directory. Copy only the compiled `index.html` and `assets/index-*.js` / `assets/index-*.css` into `archery/`, replacing the previous release files. Include the Three.js MIT license in `archery/THIRD_PARTY_NOTICES.txt`. Never copy source files, source maps, configuration, package files, repository metadata, or private release information. Verify the game loads and plays at `/archery/` before publishing.
+ARchery is hosted at https://archery.blamechris.com/. Both `/archery/` and `/play/` on this site are redirect pages to it. The older compiled builds under `archery/assets/` are kept so cached pages still load, but they are no longer served from `/archery/`.
 
 ## Benchmark history
 
