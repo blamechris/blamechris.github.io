@@ -1,0 +1,34 @@
+.experiment-notes {
+  max-width: 960px;
+}
+
+.experiment-notes .history-hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.25rem);
+}
+
+.experiment-notes .history-panel > p {
+  max-width: 76ch;
+}
+
+.experiment-notes .history-panel h3 {
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+  font-size: var(--font-size-h4);
+}
+
+.experiment-notes table {
+  min-width: 0;
+  margin: var(--spacing-lg) 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.experiment-notes caption {
+  padding: 0 0 var(--spacing-sm);
+}
+
+.experiment-notes :is(th, td) {
+  padding: var(--spacing-sm);
+}
+
+.experiment-notes code {
+  overflow-wrap: anywhere;
+}

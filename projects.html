@@ -68,14 +68,14 @@
   <section class="page-hero">
     <div class="container">
       <h1 class="page-title">Projects</h1>
-      <p class="page-subtitle">Open-source tools, research platforms, and games</p>
+      <p class="page-subtitle portfolio-jumps"><a href="#flagships">Open-source tools</a>, <a href="#research">research platforms</a>, and <a href="#games">games</a></p>
     </div>
   </section>
 
   <!-- Projects Grid -->
   <section class="projects-section">
     <div class="container">
-      <h2 class="section-title">Flagship Work</h2>
+      <h2 id="flagships" class="section-title portfolio-anchor">Flagship Work</h2>
       <p class="section-subtitle">Seven actively developed open-source projects</p>
 
       <div class="project-grid">
@@ -466,6 +466,66 @@
         </article>
 
       </div>
+
+      <section aria-labelledby="games">
+        <h2 id="games" class="section-title portfolio-anchor">Browser Games</h2>
+        <div class="game-grid">
+          <article class="project-card rare">
+            <video class="project-image" width="704" height="396" controls muted playsinline preload="none" loading="lazy"
+                   poster="images/projects/archery.webp" aria-label="ARchery gameplay clip" aria-describedby="archery-description">
+              <source src="images/projects/archery.mp4" type="video/mp4">
+              <a href="images/projects/archery.mp4">Watch the ARchery clip</a>
+            </video>
+            <div class="project-card-body">
+              <h3 class="project-title">ARchery</h3>
+              <p id="archery-description" class="project-description">A pixel archer sends an arrow across the clearing and hits the target. Try the public playtest in practice mode or on the 12-arrow course.</p>
+              <a class="project-link" href="https://archery.blamechris.com/archery/">Play ARchery <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="project-card rare">
+            <video class="project-image" width="704" height="396" controls muted playsinline preload="none" loading="lazy"
+                   poster="images/projects/driftbow.webp" aria-label="DriftBow gameplay clip" aria-describedby="driftbow-description">
+              <source src="images/projects/driftbow.mp4" type="video/mp4">
+              <a href="images/projects/driftbow.mp4">Watch the DriftBow clip</a>
+            </video>
+            <div class="project-card-body">
+              <h3 class="project-title">DriftBow</h3>
+              <p id="driftbow-description" class="project-description">A green-cloaked archer dodges a red-hooded goblin between the arena walls. In this third-person survival game, fallen enemies drop experience for arrow upgrades.</p>
+              <a class="project-link" href="https://driftbow.blamechris.com/">Play DriftBow <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="research">
+        <h2 id="research" class="section-title portfolio-anchor">Research</h2>
+        <article class="project-card epic research-note">
+          <div>
+            <h3 class="project-title">ChroSift</h3>
+            <p class="project-description">At an estimated 8,000-token log cap, keeping the start preserved both early clues in each of three seeded logs. Keeping the end preserved both late clues in each late-clue log. At the 2,000-token log cap, all 36 admitted cases exceeded 2,000 estimated tokens once the prompt wrapper was included.</p>
+            <p><a class="project-link" href="/research/2026-12-09/#chrosift">December experiment and data <span aria-hidden="true">→</span></a></p>
+            <a class="project-link" href="/benchmarks/">Explore benchmark history <span aria-hidden="true">→</span></a>
+          </div>
+          <div>
+            <table class="evidence-table">
+              <caption>Critical log items retained</caption>
+              <thead><tr><th scope="col">Input</th><th scope="col">Items</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Full log</th><td>4 of 4</td></tr>
+                <tr><th scope="row">Window around errors</th><td>0 of 4</td></tr>
+              </tbody>
+            </table>
+            <p class="pilot-context">Nov 13, 2026 pilot &middot; Two synthetic scenarios, one repetition each, unrestricted token budget.</p>
+            <div class="portfolio-links"><a href="/benchmarks/#run-followup-pilot-2026-11-13">Pilot details</a><a href="https://github.com/blamechris/blamechris.github.io/blob/f8e480dfd9dee0ebed26708f6e58d20c5e1f75e1/benchmarks/data.json#L121-L197">Pilot source data</a></div>
+          </div>
+        </article>
+        <article class="project-card rare project-card-body research-benchmark">
+          <h3 class="project-title">Repo Memory indexing</h3>
+          <p class="project-description">The first summary after an export rename returned the new name in all ten trials. All 2,740 untouched-file checks hit the cache. On the 500-file synthetic project, median index time was 255.0 ms cold and 150.9 ms warm across five trials.</p>
+          <p><a class="project-link" href="/research/2026-12-09/#repo-memory">Cache experiment and trial data <span aria-hidden="true">→</span></a></p>
+          <a class="project-link" href="https://github.com/blamechris/repo-memory/blob/07af47322733bb6e3fa686e3b24750b6c02d2b0f/tests/benchmarks/performance.bench.ts#L14-L68">Earlier 50-file benchmark code <span aria-hidden="true">→</span></a>
+        </article>
+      </section>
 
       <h2 class="section-title">More Projects</h2>
       <p class="section-subtitle">Games, apps, and experiments</p>

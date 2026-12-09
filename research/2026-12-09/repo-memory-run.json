@@ -1,0 +1,491 @@
+{
+  "sourceRevision": "637291d59987ec8e465b88a226f002f75ef1f043",
+  "packageLockSha256": "a4c8465129e61dbfb6d9b7607674423294e9190346b47c12cc5602a60c430934",
+  "serverSha256": "eb6e5bcda57112a5b8df6defbca9a07e81482dfbe9f8466bdd029531e76eb901",
+  "node": "v26.8.1",
+  "sqlite": "3.53.1",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "better-sqlite3": "12.10.0",
+    "web-tree-sitter": "0.25.10"
+  },
+  "os": {
+    "platform": "darwin",
+    "release": "27.2.0",
+    "arch": "arm64"
+  },
+  "seed": 20261209,
+  "trialsPerSize": 5,
+  "runs": [
+    {
+      "fileCount": 50,
+      "trial": 1,
+      "projectSha256Before": "d2ecf43d81f0141b9958a1369e2ac1d6749f2a2ea90e5a268153c14a533c67ed",
+      "projectSha256After": "c03589ad03ce1dc5a1adbdf5d8e1eb5c2c1f9c2cb2590825fa9b3d7570301aef",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 283.24679100000003,
+        "scanned": 50,
+        "summarized": 50,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 123.39091699999994,
+        "scanned": 50,
+        "summarized": 0,
+        "alreadyFresh": 50,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 2.7126670000000104,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 16.600708000000054,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.6778750000000855,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 49,
+      "untouchedTotal": 49,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 50,
+      "trial": 2,
+      "projectSha256Before": "d2ecf43d81f0141b9958a1369e2ac1d6749f2a2ea90e5a268153c14a533c67ed",
+      "projectSha256After": "c03589ad03ce1dc5a1adbdf5d8e1eb5c2c1f9c2cb2590825fa9b3d7570301aef",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 198.87454100000014,
+        "scanned": 50,
+        "summarized": 50,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 123.51470800000016,
+        "scanned": 50,
+        "summarized": 0,
+        "alreadyFresh": 50,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 2.207166000000143,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 17.35404200000039,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.7487499999997453,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 49,
+      "untouchedTotal": 49,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 50,
+      "trial": 3,
+      "projectSha256Before": "d2ecf43d81f0141b9958a1369e2ac1d6749f2a2ea90e5a268153c14a533c67ed",
+      "projectSha256After": "c03589ad03ce1dc5a1adbdf5d8e1eb5c2c1f9c2cb2590825fa9b3d7570301aef",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 195.544042,
+        "scanned": 50,
+        "summarized": 50,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 124.51225000000022,
+        "scanned": 50,
+        "summarized": 0,
+        "alreadyFresh": 50,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 1.9888339999997697,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 17.446333000000322,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.5677499999997053,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 49,
+      "untouchedTotal": 49,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 50,
+      "trial": 4,
+      "projectSha256Before": "d2ecf43d81f0141b9958a1369e2ac1d6749f2a2ea90e5a268153c14a533c67ed",
+      "projectSha256After": "c03589ad03ce1dc5a1adbdf5d8e1eb5c2c1f9c2cb2590825fa9b3d7570301aef",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 198.89491699999962,
+        "scanned": 50,
+        "summarized": 50,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 124.80262500000026,
+        "scanned": 50,
+        "summarized": 0,
+        "alreadyFresh": 50,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 2.312332999999853,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 17.585957999999664,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.5914590000002136,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 49,
+      "untouchedTotal": 49,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 50,
+      "trial": 5,
+      "projectSha256Before": "d2ecf43d81f0141b9958a1369e2ac1d6749f2a2ea90e5a268153c14a533c67ed",
+      "projectSha256After": "c03589ad03ce1dc5a1adbdf5d8e1eb5c2c1f9c2cb2590825fa9b3d7570301aef",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 204.5005000000001,
+        "scanned": 50,
+        "summarized": 50,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 125.29391599999963,
+        "scanned": 50,
+        "summarized": 0,
+        "alreadyFresh": 50,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 3.2362499999999272,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 17.867083000000093,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.8248330000005808,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 49,
+      "untouchedTotal": 49,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 500,
+      "trial": 1,
+      "projectSha256Before": "15a79d9d46e117c1ecdd39964ac5831757384b7602ce5619fd112e6db9b04e04",
+      "projectSha256After": "8149ddc44079817013975245805d825f744f9a8a5cbd8727a25d10f5dac2889d",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 249.7264580000001,
+        "scanned": 500,
+        "summarized": 500,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 149.452583,
+        "scanned": 500,
+        "summarized": 0,
+        "alreadyFresh": 500,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 2.3265000000001237,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 13.039250000000038,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.6921669999999267,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 499,
+      "untouchedTotal": 499,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 500,
+      "trial": 2,
+      "projectSha256Before": "15a79d9d46e117c1ecdd39964ac5831757384b7602ce5619fd112e6db9b04e04",
+      "projectSha256After": "8149ddc44079817013975245805d825f744f9a8a5cbd8727a25d10f5dac2889d",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 247.2610000000002,
+        "scanned": 500,
+        "summarized": 500,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 153.4548339999999,
+        "scanned": 500,
+        "summarized": 0,
+        "alreadyFresh": 500,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 3.208167000000003,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 12.606041000000005,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.6007919999999558,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 499,
+      "untouchedTotal": 499,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 500,
+      "trial": 3,
+      "projectSha256Before": "15a79d9d46e117c1ecdd39964ac5831757384b7602ce5619fd112e6db9b04e04",
+      "projectSha256After": "8149ddc44079817013975245805d825f744f9a8a5cbd8727a25d10f5dac2889d",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 259.73924999999963,
+        "scanned": 500,
+        "summarized": 500,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 158.7120829999999,
+        "scanned": 500,
+        "summarized": 0,
+        "alreadyFresh": 500,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 2.1868329999997513,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 12.728583000000071,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.6628329999998641,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 499,
+      "untouchedTotal": 499,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 500,
+      "trial": 4,
+      "projectSha256Before": "15a79d9d46e117c1ecdd39964ac5831757384b7602ce5619fd112e6db9b04e04",
+      "projectSha256After": "8149ddc44079817013975245805d825f744f9a8a5cbd8727a25d10f5dac2889d",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 254.99758399999973,
+        "scanned": 500,
+        "summarized": 500,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 150.77562500000022,
+        "scanned": 500,
+        "summarized": 0,
+        "alreadyFresh": 500,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 2.199374999999236,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 14.91241699999955,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.7294170000004669,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 499,
+      "untouchedTotal": 499,
+      "sqlite": "3.53.1"
+    },
+    {
+      "fileCount": 500,
+      "trial": 5,
+      "projectSha256Before": "15a79d9d46e117c1ecdd39964ac5831757384b7602ce5619fd112e6db9b04e04",
+      "projectSha256After": "8149ddc44079817013975245805d825f744f9a8a5cbd8727a25d10f5dac2889d",
+      "changedFile": "src/zz-target.ts",
+      "fileSha256Before": "cf41487a77836fd013f5d61ae98a4f8310e0b89d2efcce03b796975ff91ee692",
+      "fileSha256After": "be158d41e9d4bd466f9f9d82193200e9ac197502b5f33a637784fcf19c5cecc3",
+      "coldIndex": {
+        "elapsedMs": 258.38979199999994,
+        "scanned": 500,
+        "summarized": 500,
+        "alreadyFresh": 0,
+        "skipped": 0
+      },
+      "warmIndex": {
+        "elapsedMs": 150.8882910000002,
+        "scanned": 500,
+        "summarized": 0,
+        "alreadyFresh": 500,
+        "skipped": 0
+      },
+      "warmBeforeRename": {
+        "elapsedMs": 2.236667000000125,
+        "fromCache": true,
+        "exports": [
+          "measureQueueDelay"
+        ]
+      },
+      "refreshAfterRename": {
+        "elapsedMs": 14.223500000000058,
+        "fromCache": false,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "warmAfterRename": {
+        "elapsedMs": 0.7024999999994179,
+        "fromCache": true,
+        "exports": [
+          "estimateQueueDelay"
+        ]
+      },
+      "untouchedHits": 499,
+      "untouchedTotal": 499,
+      "sqlite": "3.53.1"
+    }
+  ]
+}
