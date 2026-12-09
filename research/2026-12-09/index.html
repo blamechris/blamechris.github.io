@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Two synthetic experiments measuring clue retention in ChroSift and cache freshness after an export rename in Repo Memory. Includes methods and downloadable results.">
+  <title>Log retention and cache freshness · Christopher J Pishaki</title>
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/benchmarks/benchmarks.css">
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to findings</a>
+  <nav class="benchmark-nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo">Christopher J Pishaki</a>
+    <div><a href="/about_me.html">About</a><a href="/projects.html">Projects</a><a href="/benchmarks/">Benchmarks</a></div>
+  </nav>
+  <main id="main" class="history-shell experiment-notes">
+    <header class="history-hero">
+      <p class="eyebrow">Research notebook · <time datetime="2026-12-09">December 9, 2026</time></p>
+      <h1>Log retention and<br><span>cache freshness</span></h1>
+      <p class="hero-deck">What evidence survives a shorter failure log? How soon does a code index reflect an edit? Two experiments isolate those questions with seeded, synthetic inputs.</p>
+      <div class="portfolio-links"><a href="#chrosift">ChroSift Bench</a><a href="#repo-memory">Repo Memory</a></div>
+    </header>
+
+    <section id="chrosift" class="history-panel" aria-labelledby="chrosift-title">
+      <h2 id="chrosift-title">ChroSift Bench</h2>
+      <p>With an 8,000-token log budget, keeping the beginning of each log preserved all six early clues across three seeds. Keeping the end preserved all six late clues. Each strategy missed every clue at the opposite end.</p>
+      <table>
+        <caption>Clues retained by each admitted strategy at the 8,000-token log cap</caption>
+        <thead><tr><th scope="col">Strategy</th><th scope="col">Early clues</th><th scope="col">Late clues</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Head</th><td>6 of 6</td><td>0 of 6</td></tr>
+          <tr><th scope="row">Tail</th><td>0 of 6</td><td>6 of 6</td></tr>
+          <tr><th scope="row">Head and tail</th><td>0 of 6</td><td>0 of 6</td></tr>
+          <tr><th scope="row">Error window</th><td>0 of 6</td><td>0 of 6</td></tr>
+        </tbody>
+      </table>
+      <h3>Fixture design</h3>
+      <p>Each of three seeds (20261201, 20261202 and 20261203) produced three 1,000-line logs with the same error symptom at line 451. Two INFO clues replaced DEBUG lines at positions 83 and 86, or at 915 and 918. The third fixture kept the original DEBUG lines. Its zero annotated clues make its retention fraction undefined.</p>
+      <h3>Two different token counts</h3>
+      <p>Five strategies ran at estimated log caps of 2,000 and 8,000 tokens, for 90 combinations. Admission used the size of the transformed log. The runner saved the raw output but skipped the mock call in all 18 raw-input combinations because the logs exceeded both caps.</p>
+      <p>Adding the prompt wrapper put all 36 admitted 2k combinations over 2,000 estimated tokens. At 8k, only the nine error-window prompts fit within 8,000 estimated tokens, and they contained none of the annotated clues. These counts measure evidence available to an offline mock. Real-model diagnosis was outside the experiment.</p>
+      <p>ChroSift Bench 0.1.0 ran on Python 3.12.14 using the <code>heuristic-chars-v2</code> estimator at revision <code>bc9317311398558c45d51ac6c9fdd475c9ec31f6</code>. A repeat run reproduced the complete 90-row CSV byte for byte.</p>
+      <a class="project-link" href="chrosift-cells.csv" download>Download 90 observations (CSV)</a>
+    </section>
+
+    <section id="repo-memory" class="history-panel" aria-labelledby="repo-memory-title">
+      <h2 id="repo-memory-title">Repo Memory</h2>
+      <p>In all ten trials the first file-summary request after an export rename missed the cache and returned the new name. The next request hit the cache with the new name. All 2,740 checks of untouched files hit.</p>
+      <table>
+        <caption>Median elapsed time for the index CLI, five trials per project size</caption>
+        <thead><tr><th scope="col">TypeScript files</th><th scope="col">Cold index</th><th scope="col">Warm index</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">50</th><td>198.9 ms</td><td>124.5 ms</td></tr>
+          <tr><th scope="row">500</th><td>255.0 ms</td><td>150.9 ms</td></tr>
+        </tbody>
+      </table>
+      <h3>Index timing</h3>
+      <p>Seed 20261209 set the constants in the synthetic TypeScript files. Each trial began in a new directory. The cold CLI started with no SQLite database. The warm CLI started a fresh Node process against the database populated by the cold run. Both timings include process startup. The OS file cache stayed in its normal state.</p>
+      <h3>Checking the edit</h3>
+      <p>On one MCP stdio connection per trial, the first summary returned the cached export <code>measureQueueDelay</code>. The export was renamed to <code>estimateQueueDelay</code> in that file. Two more summary reads checked the refresh miss and subsequent hit. Batch summaries checked every untouched file, giving 245 hits in the smaller projects and 2,495 in the larger ones. Persisted file hashes matched the source bytes before and after the edit.</p>
+      <p>Five trials per size ran on one shared arm64 Mac, alternating which size ran first, with Node v26.8.1, SQLite 3.53.1 and Repo Memory revision <code>637291d59987ec8e465b88a226f002f75ef1f043</code>. The JSON includes individual CLI times and MCP read times. Each MCP time covers one request and response on an established connection.</p>
+      <a class="project-link" href="repo-memory-run.json" download>Download ten trials (JSON)</a>
+    </section>
+  </main>
+  <footer class="history-footer"><a href="/projects.html#research">Back to portfolio research</a><a href="/benchmarks/">Benchmark history</a></footer>
+</body>
+</html>

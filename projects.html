@@ -502,7 +502,8 @@
         <article class="project-card epic research-note">
           <div>
             <h3 class="project-title">ChroSift</h3>
-            <p class="project-description">How much of a failure log can you remove before you lose the clues to its cause? ChroSift tests log reduction on synthetic failures, measuring which clues survive and how well a model diagnoses each case.</p>
+            <p class="project-description">At an estimated 8,000-token log cap, keeping the start preserved both early clues in each of three seeded logs. Keeping the end preserved both late clues in each late-clue log. At the 2,000-token log cap, all 36 admitted cases exceeded 2,000 estimated tokens once the prompt wrapper was included.</p>
+            <p><a class="project-link" href="/research/2026-12-09/#chrosift">December experiment and data <span aria-hidden="true">→</span></a></p>
             <a class="project-link" href="/benchmarks/">Explore benchmark history <span aria-hidden="true">→</span></a>
           </div>
           <div>
@@ -520,8 +521,9 @@
         </article>
         <article class="project-card rare project-card-body research-benchmark">
           <h3 class="project-title">Repo Memory indexing</h3>
-          <p class="project-description">How much work does a cached file summary save? Repo Memory&rsquo;s benchmark suite times cold and warm summaries, project scans, and dependency-graph queries on a synthetic 50-file TypeScript project.</p>
-          <a class="project-link" href="https://github.com/blamechris/repo-memory/blob/07af47322733bb6e3fa686e3b24750b6c02d2b0f/tests/benchmarks/performance.bench.ts#L14-L68">Read the benchmark code <span aria-hidden="true">→</span></a>
+          <p class="project-description">The first summary after an export rename returned the new name in all ten trials. All 2,740 untouched-file checks hit the cache. On the 500-file synthetic project, median index time was 255.0 ms cold and 150.9 ms warm across five trials.</p>
+          <p><a class="project-link" href="/research/2026-12-09/#repo-memory">Cache experiment and trial data <span aria-hidden="true">→</span></a></p>
+          <a class="project-link" href="https://github.com/blamechris/repo-memory/blob/07af47322733bb6e3fa686e3b24750b6c02d2b0f/tests/benchmarks/performance.bench.ts#L14-L68">Earlier 50-file benchmark code <span aria-hidden="true">→</span></a>
         </article>
       </section>
 
