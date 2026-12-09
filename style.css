@@ -730,6 +730,114 @@ a {
   margin-bottom: var(--spacing-2xl);
 }
 
+.portfolio-anchor {
+  scroll-margin-top: calc(var(--nav-height) + var(--spacing-md));
+}
+
+.portfolio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-small);
+}
+
+.section-cta .portfolio-links {
+  justify-content: center;
+  margin-top: var(--spacing-md);
+}
+
+.portfolio-jumps a,
+.portfolio-links a {
+  color: var(--steel-gray);
+  text-decoration: underline;
+  text-decoration-color: var(--electric-blue);
+  text-underline-offset: 0.24em;
+}
+
+.portfolio-jumps a:hover,
+.portfolio-links a:hover {
+  color: var(--cyber-cyan);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--spacing-xl);
+  margin: var(--spacing-xl) 0 var(--spacing-2xl);
+}
+
+.game-grid .project-card,
+.game-grid .project-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-grid .project-card-body {
+  flex: 1;
+  align-items: flex-start;
+}
+
+.game-grid video:focus-visible {
+  outline: 2px solid var(--cyber-cyan);
+  outline-offset: -3px;
+}
+
+.game-grid .project-link {
+  margin-top: auto;
+}
+
+.research-note {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-xl);
+  margin: var(--spacing-xl) 0 var(--spacing-lg);
+}
+
+.research-benchmark { margin-bottom: var(--spacing-2xl); }
+
+.research-benchmark .project-description {
+  max-width: 76ch;
+}
+
+.evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--steel-gray);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.evidence-table caption {
+  color: var(--tech-white);
+  font-weight: 700;
+  text-align: left;
+}
+
+.evidence-table :is(th, td) {
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid rgba(0, 153, 255, 0.3);
+}
+
+.evidence-table tbody th { font-weight: 400; }
+.evidence-table tr > :last-child { text-align: right; }
+.evidence-table td { color: var(--cyber-cyan); font-family: var(--font-mono); }
+
+.pilot-context {
+  margin: var(--spacing-sm) 0;
+  color: var(--steel-gray);
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 767px) {
+  .research-note {
+    grid-template-columns: 1fr;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+  }
+}
+
 .project-card {
   position: relative;
   background: var(--gradient-card);
@@ -1491,7 +1599,24 @@ a {
 /* ============================================
    Accessibility
    ============================================ */
+@media (max-width: 374px) {
+  .project-grid,
+  .demos-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-name,
+  .hero-subtitle,
+  .hero-cta {
+    opacity: 1;
+  }
+
   *,
   *::before,
   *::after {
