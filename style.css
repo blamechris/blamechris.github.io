@@ -1611,6 +1611,11 @@ a {
     scroll-behavior: auto;
   }
 
+  .research-note:hover,
+  .research-benchmark:hover {
+    transform: none;
+  }
+
   .hero-name,
   .hero-subtitle,
   .hero-cta {
