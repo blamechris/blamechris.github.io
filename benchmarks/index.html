@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="ChroSift benchmark history: small, documented observations asking whether log reduction preserves useful diagnosis and evidence.">
@@ -36,7 +37,7 @@
       <p id="load-status" role="status">Loading the curated observations… If data cannot load, use the JSON download and methodology below.</p>
       <noscript><p class="notice">JavaScript is off. The interactive chart and table need JavaScript; <a href="data.json">read or download every curated result in JSON</a>. The methodology and limitations remain available below.</p></noscript>
       <div id="explorer" hidden>
-        <form class="filters" aria-label="Observation filters" onsubmit="return false">
+        <form class="filters" aria-label="Observation filters">
           <label>Measure<select id="metric"><option value="diagnostic">Diagnostic credit</option><option value="retention">Critical evidence retained</option></select></label>
           <label>Evaluation conditions<select id="cohort"><option value="all">All conditions · separate observations</option></select></label>
           <label>Run<select id="run"><option value="all">All runs</option></select></label>

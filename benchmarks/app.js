@@ -146,7 +146,9 @@
       tableRows(selected); draw(selected, metric, data, color);
       $('view-summary').textContent = selected.length + ' of ' + all.length + ' result groups shown · ' + new Set(selected.map(row => row.run.id)).size + ' run(s) · ' + (metric === 'diagnostic' ? 'diagnostic credit' : 'critical evidence retention') + '. Filters do not change evaluation comparability.';
     }
-    document.querySelector('.filters').addEventListener('change', render);
+    const filters = document.querySelector('.filters');
+    filters.addEventListener('submit', event => event.preventDefault());
+    filters.addEventListener('change', render);
     $('reset-filters').addEventListener('click', () => {
       for (const [id, value] of Object.entries({metric: 'diagnostic', cohort: 'all', run: 'all', strategy: 'all'})) $(id).value = value;
       render();

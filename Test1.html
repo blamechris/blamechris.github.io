@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Test1 - Interactive Showcase</title>
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
   <meta charset="UTF-8">
@@ -85,7 +86,7 @@
         <h1>Test1 - Interactive Showcase</h1>
         <p>Click the button below to toggle the animation:</p>
         <!-- Button to toggle the animation and color inversion -->
-        <button id="toggleButton" onclick="toggleAnimation()">Start Animation</button>
+        <button id="toggleButton">Start Animation</button>
         <!-- Element to be animated -->
         <div id="animateMe" class="animated-element"></div>
       </div>
@@ -93,33 +94,7 @@
   </div>
 
   <!-- Include JavaScript to add interactivity -->
-  <script>
-    var animationRunning = false;
-
-    function toggleAnimation() {
-      var element = document.getElementById("animateMe");
-      var button = document.getElementById("toggleButton");
-      var link = document.getElementById("test2Link"); // Get the link to test2.html
-
-      if (!animationRunning) {
-        // Start the animation
-        element.style.animation = 'rotate-scale-up 4s infinite alternate';
-        button.textContent = 'Stop Animation';
-        link.style.display = "block"; // Show the link
-      } else {
-        // Stop the animation
-        element.style.animation = 'none';
-        button.textContent = 'Start Animation';
-        link.style.display = "none"; // Hide the link
-      }
-
-      // Toggle the animation state
-      animationRunning = !animationRunning;
-
-      // Invert colors of the body
-      document.body.classList.toggle('inverted-colors');
-    }
-  </script>
+  <script src="/js/test1.js"></script>
 
   <footer class="w3-display-bottomleft w3-padding-small">
     Powered by <a href="https://blamechris.com">BlameChris.com</a>
