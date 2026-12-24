@@ -4,7 +4,7 @@ Personal portfolio site, served at [www.blamechris.com](https://www.blamechris.c
 
 ## ARchery
 
-ARchery is hosted at https://archery.blamechris.com/. Both `/archery/` and `/play/` on this site are redirect pages to it. The older compiled builds under `archery/assets/` are kept so cached pages still load, but they are no longer served from `/archery/`.
+ARchery is hosted at https://archery.blamechris.com/. Both `/archery/` and `/play/` on this site are redirect pages to it.
 
 ## Benchmark history
 
