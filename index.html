@@ -268,8 +268,36 @@
         <a href="/projects.html" class="btn-ghost">View All Projects →</a>
         <div class="portfolio-links">
           <a href="/projects.html#games">Browser games</a>
-          <a href="/projects.html#research">Research notes</a>
+          <a href="#home-research">Research</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="projects-section" aria-labelledby="home-research">
+    <div class="container">
+      <h2 id="home-research" class="section-title">Research</h2>
+      <p class="section-subtitle">How much of my AI-assisted development can run on hardware I own?</p>
+
+      <div class="project-grid">
+        <article class="project-card rare project-card-body">
+          <h3 class="project-title">The goal</h3>
+          <p class="project-description">I use hosted AI models every day to write and review code. I want to know which of those jobs a model on my own computer can take over without letting more bugs through, and which still need a hosted model.</p>
+        </article>
+        <article class="project-card rare project-card-body">
+          <h3 class="project-title">How I test</h3>
+          <p class="project-description">Each model gets the same real pull requests and the same instructions, and can only read the code. I count how many already-known bugs it finds and how long it takes. The notes also list what the tests can&rsquo;t show.</p>
+        </article>
+        <article class="project-card rare project-card-body">
+          <h3 class="project-title">First result</h3>
+          <p class="project-description">On 30 pull requests, a model on my laptop found 13 of the 30 known bugs and a hosted model found 14. Only eight were the same. The laptop took about 7.5 minutes per review, against 34 seconds. It is one small test, too small to rank them.</p>
+          <a class="project-link" href="/research/capacity-lab/">Read the full note <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+
+      <div class="section-cta">
+        <a href="/projects.html#research" class="btn-ghost">All Research &#8594;</a>
       </div>
     </div>
   </section>
