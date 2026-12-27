@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Christopher J Pishaki">
+  <meta name="description" content="Two models reviewed 30 pull requests. Eight known issues appeared in both reviews and 19 in at least one. Historical results, methods and reproducibility limits.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Do two models catch the same bugs? — AI Capacity Lab</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+</head>
+<body id="top">
+  <a href="#content" class="skip-link">Skip to study sections</a>
+  <header class="masthead wrap">
+    <a href="#top" class="nameplate">AI Capacity Lab</a>
+    <nav aria-label="Portfolio" class="portfolio-nav">
+      <button id="menu" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <div id="site-links"><a href="/about_me.html">About</a><a href="/projects.html">Projects</a><a href="/benchmarks/">Benchmarks</a></div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <header class="article-head">
+      <p class="rubric">Research note <span aria-hidden="true">/</span> Code review</p>
+      <h1>Do two models catch the same bugs?</h1>
+      <p class="standfirst">Qwen4 and GPT-6.1 Sol flagged 19 of 30 known issues between them. Only eight appeared in both sets of findings.</p>
+      <p class="byline"><a href="/" rel="author">Christopher J Pishaki</a><time datetime="2026-12-26">26 December 2026</time></p>
+    </header>
+    <div id="content" tabindex="-1" class="section-bar">
+      <nav class="sections" aria-label="Study sections">
+        <a href="#results">Results</a>
+        <a href="#methods">Methodology</a>
+        <a href="#runs">Run log</a>
+        <a href="#data">Data <span>&amp; revisions</span></a>
+      </nav>
+      <a class="download" href="data/v5.json" download aria-label="Download JSON"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span>Download JSON</span></a>
+    </div>
+    <section class="view" id="results" tabindex="-1" aria-label="Results">
+      <div class="layout">
+        <div class="primary" id="historical">
+          <table class="results-table">
+            <caption><span class="label">Table 1</span>Known-issue detection</caption>
+            <thead><tr><th scope="col">Reviewer</th><th scope="col">Found</th><th scope="col">Share</th><th scope="col">Mean time<span class="wide"> per review</span></th><th scope="col" class="workers">Workers</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="#review-local-v1">Qwen4 35B</a><small>Local · RTX 4090 Laptop</small></th><td>13 / 30</td><td>43.3%</td><td>452 s</td><td class="workers">1</td></tr>
+              <tr><th scope="row"><a href="#review-hosted-v1">GPT-6.1 Sol</a><small>Hosted · Codex CLI</small></th><td>14 / 30</td><td>46.7%</td><td>33.7 s</td><td class="workers">3</td></tr>
+            </tbody>
+          </table>
+          <p class="annotation">Each model reviewed the same 30 pull requests once on 25 December 2026. Scoring was unblinded. The tools and worker counts differed.</p>
+          <figure id="overlap" aria-labelledby="fig-caption">
+            <figcaption id="fig-caption"><span class="label">Figure 1</span>Where the findings overlap</figcaption>
+            <div class="partition">
+              <div class="bracket">19 detected by at least one model</div>
+              <dl class="distribution">
+                <div><dt>Qwen4 only</dt><dd>5</dd></div>
+                <div><dt>Both</dt><dd>8</dd></div>
+                <div><dt>GPT only</dt><dd>6</dd></div>
+                <div><dt>Neither</dt><dd>11</dd></div>
+              </dl>
+            </div>
+            <p class="annotation">Each issue appears in one group. The eight shared findings count once in the total of 19.</p>
+          </figure>
+          <section class="text" id="interpretation">
+            <h2>What a second review might add</h2>
+            <p>Qwen4 caught five issues that GPT-6.1 Sol missed. GPT-6.1 Sol caught six that Qwen4 missed. The one-issue difference in their totals obscures how often the two reviews disagreed.</p>
+            <p>Two borderline calls could put Qwen4 anywhere from 12 to 14 hits. That range reflects scoring judgment. We have no repeats from which to estimate run-to-run variation. This small, unblinded sample gives little basis for ranking the models.</p>
+            <p>Starting from the hosted review, the laptop review added five known issues. Whether that gain justifies another review depends on how many false alarms it adds and how long a person spends checking them. Neither was measured independently.</p>
+          </section>
+          <section id="time">
+            <table class="timing-table">
+              <caption><span class="label">Table 2</span>Time and coverage</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Qwen4</th><th scope="col">GPT-6.1 Sol</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Completed reviews</th><td>30 / 30</td><td>30 / 30</td></tr>
+                <tr><th scope="row">Concurrent workers</th><td>1</td><td>3</td></tr>
+                <tr><th scope="row">Median per review</th><td>419 s</td><td>Unknown</td></tr>
+                <tr><th scope="row">Summed job time</th><td>13,564 s</td><td>1,011 s</td></tr>
+                <tr><th scope="row">Elapsed time</th><td>13,565 s</td><td>359 s</td></tr>
+              </tbody>
+            </table>
+            <p class="annotation">Job durations can overlap. The hosted run accumulated 1,011 seconds of work in 359 elapsed seconds. Its three workers make elapsed time a poor measure of individual review latency.</p>
+          </section>
+          <p class="next-link"><a href="#methods">Read the methodology <span aria-hidden="true">→</span></a></p>
+        </div>
+        <aside class="margin" aria-label="Reading the results">
+          <section>
+            <h2>What counts as a hit?</h2>
+            <p>Each pull request had one reference issue. A hit required identifying that fault. Four reference issues grouped several bugs.</p>
+            <p>The percentages measure detection of known issues. The study did not measure overall accuracy or ask either model to fix a bug.</p>
+            <a href="#scoring">Scoring rules <span aria-hidden="true">→</span></a>
+          </section>
+          <section>
+            <h2>Limits of the evidence</h2>
+            <p>There were no clean controls. The reference list was incomplete. Precision and the false-positive rate remain unknown.</p>
+            <a href="#selection">How cases were selected <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section class="view" id="methods" tabindex="-1" aria-label="Methodology">
+      <div class="layout">
+        <aside class="margin contents">
+          <button class="outline" type="button" aria-controls="methods-index" aria-expanded="false" hidden>Methodology contents</button>
+          <nav id="methods-index" aria-label="Methodology contents">
+            <h2>In this section</h2>
+            <ol>
+              <li><a href="#selection">Sample and selection</a></li>
+              <li><a href="#inputs">Review inputs</a></li>
+              <li><a href="#scoring">Detection and scoring</a></li>
+              <li><a href="#environment">Models and tools</a></li>
+              <li><a href="#timing">Timing and throughput</a></li>
+              <li><a href="#missing">Exclusions and missing data</a></li>
+              <li><a href="#protocol">Reproduction and privacy</a></li>
+            </ol>
+            <a href="#results">Return to results <span aria-hidden="true">↑</span></a>
+          </nav>
+        </aside>
+        <div class="primary text chapters">
+          <h2 class="section-title">Methodology</h2>
+          <p class="intro">The unit of analysis is a pull request with one previously identified issue. Each model had one opportunity to report that issue in a read-only review.</p>
+          <section id="selection">
+            <h3><span>01</span> Sample and selection</h3>
+            <p>The study used an existing set of 30 pull requests across 12 repositories. Most reference issues came from earlier review comments that the author addressed in subsequent fixes. Every case had a known issue, so the sample favors defects that an earlier reviewer could find.</p>
+            <p>There is no record of random sampling. There were no clean pull requests to test whether a reviewer would raise an alarm on an unaffected change. Some material was public. Prior exposure during training is unknown.</p>
+          </section>
+          <section id="inputs">
+            <h3><span>02</span> Review inputs and verification</h3>
+            <p>Both runs used the same review prompt and ordered list of pull requests. Each case paired the change from a fixed base revision with a snapshot of the code at review time. The review materials omitted later fixes, discussion, issue text and Git history.</p>
+            <p>All 30 rebuilt diffs and all 30 rebuilt code folders matched the recorded laptop hashes. The check took place after the run, so it cannot establish every byte present at execution. Equivalent file verification is unavailable for the hosted run.</p>
+          </section>
+          <section id="scoring">
+            <h3><span>03</span> Detection and scoring</h3>
+            <p>The scorer checked whether a finding identified the fault in the reference issue. Each reviewer could earn at most one hit per pull request. Four reference issues combined several defects. A duplicate report could not raise the count, and an unrelated finding received no credit toward that issue.</p>
+            <p class="formula"><strong>Detection share</strong> = reference issues identified ÷ 30</p>
+            <p>One scorer saw the model identities. No independent blind adjudication was available. The reported totals use the original calls, including the two borderline local judgments. An additional finding might be valid even if it falls outside the reference list.</p>
+            <p>To estimate precision, an independent reviewer would need to verify all distinct findings, including those outside the list. Estimating how often a clean pull request draws a false alarm would require clean controls. Both rates are unknown. The reviewers were never asked to implement or test a fix.</p>
+          </section>
+          <section id="environment">
+            <h3><span>04</span> Models and review tools</h3>
+            <p>The laptop ran Qwen4 35B with the UD-Q4_K_XL quantization in llama.cpp b13368, using CUDA 13.5. A fresh server handled each pull request. The review program could read, list and search the supplied files. It had no shell, network or write access.</p>
+            <p>The hosted run used GPT-6.1 Sol through Codex CLI 0.163.0 in read-only mode. It ran up to three reviews at a time. Its backend, hardware and quantization are unknown. The tools, reasoning settings and concurrency prevent a controlled comparison of model or hardware speed.</p>
+            <p><a href="#review-local-v1">Laptop configuration</a> <span class="separator">/</span> <a href="#review-hosted-v1">Hosted configuration</a></p>
+          </section>
+          <section id="timing">
+            <h3><span>05</span> Timing and throughput</h3>
+            <p>Mean latency is the sum of individual review durations divided by 30 completed reviews. The displayed means round 13,564 ÷ 30 to 452 seconds on the laptop and 1,011 ÷ 30 to 33.7 seconds on the hosted system.</p>
+            <p>Local timing ran from server startup through tool calls and shutdown. One second of the total elapsed interval fell outside those job timers. The hosted record does not establish an identical timing boundary.</p>
+            <p>Throughput counts completed reviews per elapsed hour. It depends on concurrency. Dividing the hosted elapsed time by 30 would give seconds per completion across all workers. That calculation would understate the time each review took. Neither timing measure establishes how much work a person accepted.</p>
+          </section>
+          <section id="missing">
+            <h3><span>06</span> Exclusions and missing data</h3>
+            <p>The laptop completed all 30 jobs on the first attempt. The hosted record reports 30 completions but no separate breakdown of failures. Neither run provides an independent count of invalid reviews. Unknown or unmeasured fields remain <code>null</code> in JSON. A zero requires an observed count.</p>
+            <p>For any repeat run, retain failed and unstarted cases in coverage. Count malformed responses as failures. Separate disturbed completions from eligible reviews and use only comparable cases for paired timing. Withhold rates if a stop makes the evidence uncertain.</p>
+            <p>A GPU power sample cannot establish whole-system energy. No synchronized wall-meter reading or cost per independently accepted review is available.</p>
+          </section>
+          <section id="protocol">
+            <h3><span>07</span> Reproduction and privacy</h3>
+            <p>A repeat on another PC could reuse the verified model files, review program, prompt and 30 input sets. The original random seeds are missing, and actual placement of model weights across CPU and GPU was not recorded for every review.</p>
+            <p>It would compare two whole systems. A strictly matched study would need fresh controlled runs with fixed settings, placement, seeds, timing boundaries and worker counts. To compare quality, independent reviewers would need both sets of responses with model identities hidden. They would apply a fixed rubric and settle disagreements before learning which system produced each response.</p>
+            <p>The aggregate data support checking totals and timing arithmetic. Source snapshots, prompts, case-level labels and responses remain private. An independent reader cannot replay the full study from these aggregates.</p>
+          </section>
+          <p class="next-link"><a href="#runs">Inspect the run log <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="runs" tabindex="-1" aria-label="Run log">
+      <div class="layout">
+        <aside class="margin contents">
+          <button class="outline" type="button" aria-controls="runs-index" aria-expanded="false" hidden>Run log contents</button>
+          <nav id="runs-index" aria-label="Run log contents">
+            <h2>Records</h2>
+            <ul>
+              <li><a href="#review-local-v1">Local review</a></li>
+              <li><a href="#review-hosted-v1">Hosted review</a></li>
+            </ul>
+            <a href="#historical">Historical results <span aria-hidden="true">↑</span></a>
+          </nav>
+        </aside>
+        <div class="primary text">
+          <h2 class="section-title">Run log</h2>
+          <p class="intro">Two runs, one review per pull request in each. Open a run for its model, settings and limits.</p>
+          <section class="record-block">
+            <p class="label">25 December 2026</p>
+            <h3>Historical reviews</h3>
+            <details id="review-local-v1">
+              <summary>Qwen4 35B · Laptop <span>13 / 30</span></summary>
+              <dl class="record">
+                <dt>Record</dt><dd>review-local-v1 · runtime records and a later scoring summary</dd>
+                <dt>Model</dt><dd>Qwen4-35B-A3B, revision 3260a77d, UD-Q4_K_XL. Two model files, 36.24 GB in total.</dd>
+                <dt>Environment</dt><dd>RTX 4090 Laptop, 16 GiB VRAM, 32 GB RAM. Windows x64, llama.cpp b13368, CUDA 13.5.</dd>
+                <dt>Review program</dt><dd>Read-only local program, one worker, one fresh server per review. It reused prompt prefixes within a review. No public program version is available.</dd>
+                <dt>Settings</dt><dd>262,144-token context, 24 CPU threads, high reasoning, temperature 1, top-p 0.95, top-k 20. No explicit output or tool-round cap. Original random seeds unavailable.</dd>
+                <dt>Placement</dt><dd>The settings requested CPU expert weights for the first 30 layers and CPU token embeddings. Actual placement remains unverified for individual reviews.</dd>
+                <dt>Completion</dt><dd>All 30 first attempts completed. Durations ranged from 145 to 1,361 seconds. The median was 419 seconds.</dd>
+              </dl>
+            </details>
+            <details id="review-hosted-v1">
+              <summary>GPT-6.1 Sol · Hosted <span>14 / 30</span></summary>
+              <dl class="record">
+                <dt>Record</dt><dd>review-hosted-v1 · historical job totals and a later scoring summary</dd>
+                <dt>Model</dt><dd>Recorded as gpt-6.1-sol. Model revision, host hardware and quantization unavailable.</dd>
+                <dt>Review program</dt><dd>Codex CLI 0.163.0, native read-only mode, three workers, medium reasoning.</dd>
+                <dt>Settings</dt><dd>Backend, effective context, cache state, seeds and sampling settings unknown.</dd>
+                <dt>Completion</dt><dd>30 reviews. No limit stops reported. The records do not give a median duration or a separate failure count.</dd>
+              </dl>
+            </details>
+          </section>
+          <p class="next-link"><a href="#data">Data and revisions <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="data" tabindex="-1" aria-label="Data and revisions">
+      <div class="layout">
+        <div class="primary text" id="manifest">
+          <h2 class="section-title">Data &amp; revisions</h2>
+          <p class="intro">The aggregate file contains two historical observations and their overlap. It contains no individual review outputs.</p>
+          <ul class="file-list">
+            <li><a href="data/v5.json" download>Download aggregate JSON ↓</a><span>5,686 bytes</span></li>
+            <li><a href="data/SHA256SUMS" download>Download SHA-256 checksum ↓</a><span>Plain text</span></li>
+          </ul>
+          <p><a href="data/v5.json">Inspect the JSON</a> to check that 5 + 8 + 6 = 19 issues were flagged, with 11 remaining. Divide summed job seconds by the number of completed reviews to reproduce the displayed means.</p>
+          <section class="record-block">
+            <h3>Reading the file</h3>
+            <dl class="record">
+              <dt>Edition</dt><dd>2026-12-26.5 · capacity-lab/5 · Pacific calendar dates</dd>
+              <dt>Observations</dt><dd>Model names and runtime versions are declarations from the original records. The two historical identifiers remain stable across editions.</dd>
+              <dt>Missing values</dt><dd>Null means unknown, unmeasured or inapplicable.</dd>
+              <dt>Scope</dt><dd>Dataset, prompt and scorer version numbers are unavailable. The aggregate file supports arithmetic checks. Its checksum identifies the file, without independently validating the underlying reviews.</dd>
+            </dl>
+          </section>
+          <section class="record-block" id="revisions">
+            <h3>Revision history</h3>
+            <p>This is the first published edition. Corrections will be listed here.</p>
+          </section>
+          <p class="next-link"><a href="#results">Return to results <span aria-hidden="true">↑</span></a></p>
+        </div>
+        <aside class="margin">
+          <section>
+            <h2>Study record</h2>
+            <p>Christopher J Pishaki. <em>Do two models catch the same bugs?</em> AI Capacity Lab, 26 December 2026.</p>
+            <a href="#protocol">Reproduction limits <span aria-hidden="true">→</span></a>
+          </section>
+          <section>
+            <h2>Other benchmarks</h2>
+            <p>ChroSift measures how much diagnostic information survives log reduction. Its observations and scoring rules are independent of this study.</p>
+            <a href="/benchmarks/">ChroSift benchmark history <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>AI Capacity Lab</span><a href="#top">Back to top ↑</a></footer>
+  <dialog id="offsite" aria-labelledby="offsite-title">
+    <h2 id="offsite-title">Portfolio link</h2>
+    <p>This local copy contains only the research note. The portfolio destination is <code></code>.</p>
+    <button type="button" autofocus>Return to the study</button>
+  </dialog>
+</body>
+</html>

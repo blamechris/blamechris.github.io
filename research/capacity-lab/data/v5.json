@@ -1,0 +1,152 @@
+{
+  "schema": "capacity-lab/5",
+  "edition": "2026-12-26.5",
+  "as_of": "2026-12-26",
+  "date_basis": "Pacific calendar day of start",
+  "status": "released",
+  "metric": {
+    "id": "reported_reference_hits",
+    "definition": "One reference item per pull request. Count at most one hit per item. Four items cover multiple bugs.",
+    "denominator": "All 30 reference items in the historical calibration set",
+    "scoring": "Reported by one unblinded scorer. No independent adjudication.",
+    "scorer_revision": null,
+    "dataset_revision": null,
+    "prompt_revision": null,
+    "reproducibility": "Private evidence, aggregate disclosure only. No public replay."
+  },
+  "runs": [
+    {
+      "id": "review-local-v1",
+      "date": "2026-12-25",
+      "kind": "historical",
+      "state": "completed",
+      "fixture_origin": "historical pull requests",
+      "model": "Qwen4-35B-A3B",
+      "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "quant": "UD-Q4_K_XL",
+      "platform": "RTX 4090 Laptop, 16 GiB VRAM, 32 GB RAM, Windows x64",
+      "runtime": "llama.cpp b13368 (7b923e60a), CUDA 13.5",
+      "harness": "Local read-only wrapper, unversioned",
+      "harness_revision": null,
+      "conditions": {
+        "workers": 1,
+        "context_tokens": 262144,
+        "threads": 24,
+        "reasoning": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "seed": null,
+        "placement": "Requested CPU experts for the first 30 layers and CPU token embeddings. Per-run placement unconfirmed.",
+        "cache": "Prefix reuse within a review, fresh server per review",
+        "limits": "No explicit output or tool-round cap"
+      },
+      "coverage": {
+        "planned": 30,
+        "completed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "invalid": null,
+        "repetitions": 1,
+        "accepted": null,
+        "rejected": null
+      },
+      "reported_hits": 13,
+      "reference_items": 30,
+      "job_seconds_sum": 13564,
+      "elapsed_seconds": 13565,
+      "median_seconds": 419,
+      "range_seconds": [
+        145,
+        1361
+      ],
+      "wall_wh": null,
+      "cost_per_accepted_review": null,
+      "source": "Historical runtime receipts and separate scoring summary",
+      "limits": "Two close calls give a possible range of 12–14 hits. The key does not cover every defect. Seeds are missing.",
+      "mean_seconds_displayed": 452
+    },
+    {
+      "id": "review-hosted-v1",
+      "date": "2026-12-25",
+      "kind": "historical",
+      "state": "completed",
+      "fixture_origin": "historical pull requests",
+      "model": "gpt-6.1-sol",
+      "revision": null,
+      "quant": null,
+      "platform": "Hosted, hardware undisclosed",
+      "runtime": "Codex CLI 0.163.0",
+      "harness": "Native read-only CLI",
+      "harness_revision": "0.163.0",
+      "conditions": {
+        "workers": 3,
+        "context_tokens": null,
+        "threads": null,
+        "reasoning": "medium",
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "seed": null,
+        "placement": null,
+        "cache": null,
+        "limits": "No recorded limit stops"
+      },
+      "coverage": {
+        "planned": 30,
+        "completed": 30,
+        "failed": null,
+        "skipped": null,
+        "invalid": null,
+        "repetitions": 1,
+        "accepted": null,
+        "rejected": null
+      },
+      "reported_hits": 14,
+      "reference_items": 30,
+      "job_seconds_sum": 1011,
+      "elapsed_seconds": 359,
+      "median_seconds": null,
+      "range_seconds": null,
+      "wall_wh": null,
+      "cost_per_accepted_review": null,
+      "source": "Historical comparator record and separate scoring summary",
+      "limits": "Different tools and concurrency. The model name is declared. Full backend settings and individual timings are unavailable here.",
+      "mean_seconds_displayed": 33.7
+    }
+  ],
+  "reported_overlap": {
+    "both": 8,
+    "local_only": 5,
+    "hosted_only": 6,
+    "neither": 11
+  },
+  "comparison": {
+    "eligible": false,
+    "matched_result": null,
+    "pairing_state": "historical_only",
+    "reason": "Thirty cases, one pass per model, unblinded scoring, different tools and worker counts. A one-item gap cannot establish a ranking. Run-to-run variation is unknown."
+  },
+  "input_verification": {
+    "basis": "Reconstructed files checked against recorded laptop hashes, after the historical run.",
+    "laptop_diffs_verified": 30,
+    "laptop_code_folders_verified": 30,
+    "hosted_diffs_verified": null,
+    "hosted_code_folders_verified": null,
+    "historical_execution_bytes_proven": false
+  },
+  "study": {
+    "title": "Do two models catch the same bugs?",
+    "author": "Christopher J Pishaki",
+    "study_type": "Historical calibration, one read-only review per model per pull request",
+    "selection": "Existing list of 30 pull requests with one known reference issue per example. No clean controls or random selection established.",
+    "scoring": "The scorer knew the model identities. Each issue can count once per reviewer. The reference list is incomplete.",
+    "precision": null,
+    "false_positive_rate": null,
+    "repeat_variability": null,
+    "known_issues_flagged_by_either": 19,
+    "duration": "Mean job seconds use the sum of review durations divided by completed reviews. Elapsed seconds cover the full run and overlapping work counts once.",
+    "throughput": "Completed jobs divided by elapsed time. Worker counts and tools differed. This is a separate measure from mean job duration.",
+    "null_policy": "Unknown, unavailable or unmeasured values remain null. Zero identifies an observed count."
+  }
+}
