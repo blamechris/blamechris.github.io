@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Observed tool and chat latency, throughput and monitoring limits on one RTX 3090.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>How quickly can a local model call a tool? — AI Capacity Lab</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+</head>
+<body id="top">
+  <a href="#content" class="skip-link">Skip to study sections</a>
+  <header class="masthead wrap">
+    <a href="#top" class="nameplate">AI Capacity Lab</a>
+    <nav aria-label="Portfolio" class="portfolio-nav">
+      <button id="menu" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <div id="site-links"><a href="/about_me.html">About</a><a href="/projects.html">Projects</a><a href="/benchmarks/">Benchmarks</a></div>
+    </nav>
+  </header>
+  <main class="wrap">
+<header class="article-head">
+<p class="rubric">Research note <span>/</span> Local inference</p>
+<h1>How quickly can a local model call a tool?</h1>
+<p class="standfirst">On an RTX 3090, the median time to a valid tool call was 427.5 ms for Devstral, 837.9 ms for Qwen4 and 780.8 ms for a modified Qwen4. The models, compression and memory placement differ, so this is not a ranking.</p>
+<p class="byline"><span>AI Capacity Lab</span><time datetime="2026-12-27">27 Dec 2026</time></p></header>    <div id="content" tabindex="-1" class="section-bar">
+      <nav class="sections" aria-label="Study sections">
+        <a href="#results">Results</a>
+        <a href="#speed">Speed</a>
+        <a href="#methods">Methods</a>
+        <a href="#data">Run log<span> &amp; data</span></a>
+      </nav>
+      <a class="download" href="data/measurements.json" download aria-label="Download JSON"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span>Download JSON</span></a>
+    </div>
+<section class="view" id="results" aria-label="Results" tabindex="-1"><div class="layout"><div class="primary">
+<table class="timing-table" id="t1"><caption><span class="label">Table 1</span>First token, response and quality</caption><thead><tr><th scope="col">Model</th><th scope="col">Tool<br>TTFT, ms</th><th scope="col">Tool call<br>ms</th><th scope="col">Chat text<br>ms</th><th scope="col">Score<br>of 12</th></tr></thead><tbody><tr><th scope="row">Devstral<small>24B · 333/333</small></th><td>131.7</td><td>427.5</td><td>52.1</td><td>10 / 12</td></tr>
+<tr><th scope="row">Qwen4<small>35B · 423/426</small></th><td>339.2</td><td>837.9</td><td>334.8</td><td>11 / 12</td></tr>
+<tr><th scope="row">Huihui<small>35B · 423/426</small></th><td>334.9</td><td>780.8</td><td>336.0</td><td>11 / 12</td></tr>
+</tbody></table>
+<p class="annotation">Medians over three cases per task type. Tool TTFT measures the first streamed token. Tool call requires a complete, validated decision. Chat text starts at the first nonblank text. The small figures show how many shared prompt tokens were reused from the cache before a tool call.</p>
+<section class="text" id="grade"><h2>Where the grades differed</h2>
+<p>Both Qwen4 variants received the same grade on every case. Each missed one chat task. Devstral earned full credit for chat and passed one of three short code reviews. All three handled the simulated tools and context tasks correctly.</p>
+<p>The single point separating the totals depends on this particular mix of tasks. Twelve examples give little basis for a general ranking.</p></section>
+<section>
+<table class="timing-table" id="t2"><caption><span class="label">Table 2</span>Correct responses by task</caption><thead><tr><th scope="col">Three cases each</th><th scope="col">Devstral</th><th scope="col">Qwen4</th><th scope="col">Huihui</th></tr></thead><tbody><tr><th scope="row">Tool</th><td>3 / 3</td><td>3 / 3</td><td>3 / 3</td></tr>
+<tr><th scope="row">Chat</th><td>3 / 3</td><td>2 / 3</td><td>2 / 3</td></tr>
+<tr><th scope="row">Context</th><td>3 / 3</td><td>3 / 3</td><td>3 / 3</td></tr>
+<tr><th scope="row">Review</th><td>1 / 3</td><td>3 / 3</td><td>3 / 3</td></tr>
+</tbody></table>
+<p class="annotation">Each correct first attempt earns one point. All 36 tasks finished within their completion limits. The review cases are separate from the historical 30-pull-request study.</p></section>
+<section class="text"><h2>Which requests were warm?</h2>
+<p>Devstral reused the full shared prefix on all 12 first requests. All three tool calls arrived within five seconds and all three chat replies started within two. Context and review tasks had completion limits only.</p>
+<p>For each Qwen4 variant, the measured common prefix was 426 tokens for tools and 103 for other tasks. Both restored 423 and 100 tokens respectively. All six first events per variant fell inside the limits, but none qualified for warm scoring because each fell three tokens short of the full prefix. The warm pass rate is undefined for both.</p></section>
+<section>
+<table class="timing-table" id="t3"><caption><span class="label">Table 3</span>Timing eligibility and coverage</caption><thead><tr><th scope="col">Measure</th><th scope="col">Devstral</th><th scope="col">Qwen4</th><th scope="col">Huihui</th></tr></thead><tbody><tr><th scope="row">Saved tasks</th><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td></tr>
+<tr><th scope="row">Full prefix</th><td>12 / 12</td><td>0 / 12</td><td>0 / 12</td></tr>
+<tr><th scope="row">Warm targets met</th><td>6 / 6</td><td>N/A</td><td>N/A</td></tr>
+<tr><th scope="row">On time at finish</th><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td></tr>
+</tbody></table>
+<p class="annotation">N/A means no eligible warm starts. A task can finish on time and still receive no quality credit.</p></section>
+<section id="ttft">
+<table class="timing-table" id="t4"><caption><span class="label">Table 4</span>Median time to first token (ms)</caption><thead><tr><th scope="col">Task</th><th scope="col">Devstral</th><th scope="col">Qwen4</th><th scope="col">Huihui</th></tr></thead><tbody><tr><th scope="row">Tool</th><td>131.7</td><td>339.2</td><td>334.9</td></tr>
+<tr><th scope="row">Chat</th><td>52.1</td><td>334.8</td><td>336.0</td></tr>
+<tr><th scope="row">Context</th><td>59.4</td><td>353.0</td><td>342.8</td></tr>
+<tr><th scope="row">Review</th><td>45.9</td><td>326.0</td><td>335.0</td></tr>
+</tbody></table>
+<p class="annotation">Each cell covers three first requests. The recorded time to first token (TTFT) can precede a visible word or a usable tool decision. The protocol sets no TTFT deadline.</p></section><details id="cases-5"><summary>Devstral Small 2 · Full reuse<span>12 cases</span></summary>
+<table class="timing-table" id="t5"><caption><span class="label">Table 5</span>Individual task timings</caption><thead><tr><th scope="col">Task</th><th scope="col">Cache /<br>prefix</th><th scope="col">TTFT<br>ms</th><th scope="col">Event<br>ms</th><th scope="col">End<br>s</th></tr></thead><tbody><tr><th scope="row">Tool 1</th><td>333/333</td><td>155.4</td><td>307.8</td><td>0.773</td></tr>
+<tr><th scope="row">Tool 2</th><td>333/333</td><td>122.2</td><td>580.7</td><td>1.143</td></tr>
+<tr><th scope="row">Tool 3</th><td>333/333</td><td>131.7</td><td>427.5</td><td>0.746</td></tr>
+<tr><th scope="row">Chat 1</th><td>88/88</td><td>52.1</td><td>52.1</td><td>0.450</td></tr>
+<tr><th scope="row">Chat 2</th><td>88/88</td><td>53.9</td><td>54.0</td><td>0.198</td></tr>
+<tr><th scope="row">Chat 3</th><td>88/88</td><td>41.9</td><td>41.9</td><td>0.207</td></tr>
+<tr><th scope="row">Context 1</th><td>88/88</td><td>73.2</td><td>73.2</td><td>0.397</td></tr>
+<tr><th scope="row">Context 2</th><td>88/88</td><td>59.4</td><td>59.4</td><td>0.421</td></tr>
+<tr><th scope="row">Context 3</th><td>88/88</td><td>55.2</td><td>55.2</td><td>0.666</td></tr>
+<tr><th scope="row">Review 1</th><td>88/88</td><td>45.9</td><td>45.9</td><td>0.854</td></tr>
+<tr><th scope="row">Review 2</th><td>95/88</td><td>46.4</td><td>46.4</td><td>0.501</td></tr>
+<tr><th scope="row">Review 3</th><td>96/88</td><td>43.7</td><td>43.7</td><td>0.792</td></tr>
+</tbody></table>
+<p class="annotation">Event means a validated call for tools and visible text elsewhere. End includes the final reply. Cache counts can exceed the common prefix.</p></details><details id="cases-6"><summary>Qwen4 · Partial reuse<span>12 cases</span></summary>
+<table class="timing-table" id="t6"><caption><span class="label">Table 6</span>Individual task timings</caption><thead><tr><th scope="col">Task</th><th scope="col">Cache /<br>prefix</th><th scope="col">TTFT<br>ms</th><th scope="col">Event<br>ms</th><th scope="col">End<br>s</th></tr></thead><tbody><tr><th scope="row">Tool 1</th><td>423/426</td><td>339.2</td><td>620.3</td><td>1.168</td></tr>
+<tr><th scope="row">Tool 2</th><td>423/426</td><td>352.3</td><td>854.6</td><td>1.561</td></tr>
+<tr><th scope="row">Tool 3</th><td>423/426</td><td>177.1</td><td>837.9</td><td>1.453</td></tr>
+<tr><th scope="row">Chat 1</th><td>100/103</td><td>334.8</td><td>334.8</td><td>0.618</td></tr>
+<tr><th scope="row">Chat 2</th><td>100/103</td><td>444.8</td><td>444.8</td><td>0.573</td></tr>
+<tr><th scope="row">Chat 3</th><td>100/103</td><td>308.5</td><td>308.5</td><td>0.626</td></tr>
+<tr><th scope="row">Context 1</th><td>100/103</td><td>353.0</td><td>353.0</td><td>0.579</td></tr>
+<tr><th scope="row">Context 2</th><td>100/103</td><td>377.9</td><td>377.9</td><td>0.764</td></tr>
+<tr><th scope="row">Context 3</th><td>100/103</td><td>347.2</td><td>347.2</td><td>1.142</td></tr>
+<tr><th scope="row">Review 1</th><td>100/103</td><td>370.4</td><td>370.4</td><td>0.985</td></tr>
+<tr><th scope="row">Review 2</th><td>100/103</td><td>324.6</td><td>324.6</td><td>0.902</td></tr>
+<tr><th scope="row">Review 3</th><td>100/103</td><td>326.0</td><td>326.0</td><td>0.387</td></tr>
+</tbody></table>
+<p class="annotation">Event means a validated call for tools and visible text elsewhere. End includes the final reply. Cache counts can exceed the common prefix.</p></details><details id="cases-7"><summary>Huihui Qwen4 · Partial reuse<span>12 cases</span></summary>
+<table class="timing-table" id="t7"><caption><span class="label">Table 7</span>Individual task timings</caption><thead><tr><th scope="col">Task</th><th scope="col">Cache /<br>prefix</th><th scope="col">TTFT<br>ms</th><th scope="col">Event<br>ms</th><th scope="col">End<br>s</th></tr></thead><tbody><tr><th scope="row">Tool 1</th><td>423/426</td><td>334.9</td><td>609.0</td><td>1.200</td></tr>
+<tr><th scope="row">Tool 2</th><td>423/426</td><td>369.1</td><td>873.1</td><td>1.576</td></tr>
+<tr><th scope="row">Tool 3</th><td>423/426</td><td>313.8</td><td>780.8</td><td>1.409</td></tr>
+<tr><th scope="row">Chat 1</th><td>100/103</td><td>336.0</td><td>336.0</td><td>0.635</td></tr>
+<tr><th scope="row">Chat 2</th><td>100/103</td><td>405.2</td><td>405.2</td><td>0.531</td></tr>
+<tr><th scope="row">Chat 3</th><td>100/103</td><td>300.1</td><td>300.1</td><td>0.552</td></tr>
+<tr><th scope="row">Context 1</th><td>100/103</td><td>342.6</td><td>342.7</td><td>0.596</td></tr>
+<tr><th scope="row">Context 2</th><td>100/103</td><td>369.8</td><td>369.8</td><td>0.848</td></tr>
+<tr><th scope="row">Context 3</th><td>100/103</td><td>342.8</td><td>342.8</td><td>1.270</td></tr>
+<tr><th scope="row">Review 1</th><td>100/103</td><td>344.8</td><td>344.8</td><td>1.037</td></tr>
+<tr><th scope="row">Review 2</th><td>100/103</td><td>311.8</td><td>311.8</td><td>0.894</td></tr>
+<tr><th scope="row">Review 3</th><td>100/103</td><td>335.0</td><td>335.0</td><td>0.390</td></tr>
+</tbody></table>
+<p class="annotation">Event means a validated call for tools and visible text elsewhere. End includes the final reply. Cache counts can exceed the common prefix.</p></details>
+<section id="tokens">
+<table class="timing-table" id="t8"><caption><span class="label">Table 8</span>Token use across 15 requests per model</caption><thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Cached</th><th scope="col">Output</th><th scope="col">Largest<br>input</th></tr></thead><tbody><tr><th scope="row">Devstral</th><td>3,452</td><td>2,923</td><td>306</td><td>417</td></tr>
+<tr><th scope="row">Qwen4</th><td>4,317</td><td>3,593</td><td>401</td><td>542</td></tr>
+<tr><th scope="row">Huihui</th><td>4,318</td><td>3,635</td><td>416</td><td>543</td></tr>
+</tbody></table>
+<p class="annotation">Each session covered 12 tasks and three tool follow-ups. Input includes cached tokens. Repeated context counts on every request. Primers and speed probes are excluded. The largest input was 543 tokens in an 8,192-token slot.</p></section>
+<p class="next-link"><a href="#speed">Inspect throughput and placement →</a></p></div><aside class="margin" aria-label="Study notes">
+<section><h2>One desktop, three runs</h2>
+<p>All three used llama.cpp with one 8,192-token slot. The first requests used 120–457 input tokens, including cached tokens. This is a short-input study.</p><a href="#configuration">Models and settings →</a></section>
+<section><h2>Two related models</h2>
+<p>Huihui is a community version of Qwen4, modified to remove refusals. Its tensor layout and second shard match stock Qwen4. The first shard differs. The conversion history is unverified.</p><a href="#related">Comparison limits →</a></section>
+<section><h2>What counts as warm?</h2>
+<p>The first request must reuse the entire common prefix. A later turn cannot qualify an earlier miss.</p><a href="#cache">Cache rules →</a></section>
+<section><h2>Power and shutdown</h2>
+<p>Devstral reached a sampled 349.86 W against a 350 W software cutoff. The earlier attempt stopped when a 347.90 W sample exceeded its 325 W cutoff.</p><a href="#data">See all attempts →</a></section></aside></div></section>
+<section class="view" id="speed" aria-label="Speed" tabindex="-1"><div class="layout"><div class="primary"><figure id="placement"><figcaption><span class="label">Figure 1</span>Stock Qwen4 by expert placement</figcaption><div class="axis"><span>CPU layers</span><span>Generated tokens per second</span></div><div class="bar"><span>30 <small>· n = 3</small></span><svg viewBox="0 0 80 5" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="41.741540" height="5"/></svg><b>41.74</b></div><div class="bar"><span>24 <small>· n = 1</small></span><svg viewBox="0 0 80 5" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="50.578513" height="5"/></svg><b>50.58</b></div><div class="bar"><span>18 <small>· n = 1</small></span><svg viewBox="0 0 80 5" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="58.169098" height="5"/></svg><b>58.17</b></div><div class="bar"><span>12 <small>· n = 3</small></span><svg viewBox="0 0 80 5" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="70.598444" height="5"/></svg><b>70.60</b></div><div class="bar ticks" aria-hidden="true"><span></span><div><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div></div></figure>
+<p class="annotation">Mean llama-bench generation rate over n separate processes. The 30-layer row reuses the baseline. Fewer CPU expert layers shift more of the model to the GPU.</p>
+<section>
+<table class="timing-table" id="t9"><caption><span class="label">Table 9</span>Speed and available GPU memory</caption><thead><tr><th scope="col">CPU<br>layers</th><th scope="col">Prompt<br>tok/s</th><th scope="col">Decode<br>tok/s</th><th scope="col">Wall<br>s</th><th scope="col">Free<br>MiB</th></tr></thead><tbody><tr><th scope="row">30</th><td>471.58</td><td>41.74</td><td>14.27</td><td>14,072.0</td></tr>
+<tr><th scope="row">24</th><td>584.08</td><td>50.58</td><td>14.45</td><td>10,725.0</td></tr>
+<tr><th scope="row">18</th><td>737.10</td><td>58.17</td><td>14.84</td><td>7,749.0</td></tr>
+<tr><th scope="row">12</th><td>920.60</td><td>70.60</td><td>15.55</td><td>4,801.0</td></tr>
+</tbody></table>
+<p class="annotation">Prompt and decode use separate 512-token and 128-token tests. Wall time is the mean for the entire process. Free memory is the smallest sampled amount for each setting.</p></section>
+<section class="text"><h2>Faster decoding used more GPU memory</h2>
+<p>At 12 CPU expert layers, generation averaged 70.60 tokens/s, up 69.1% from 41.74 at 30 layers. Minimum free GPU memory fell from 14,072 to 4,801 MiB. Over these short tests, faster decoding still left the overall process 1.28 seconds longer on average.</p></section>
+<section id="server">
+<table class="timing-table" id="t10"><caption><span class="label">Table 10</span>Uncached server requests · 512 tokens</caption><thead><tr><th scope="col">Run</th><th scope="col">Input<br>tok/s</th><th scope="col">Output<br>tok/s</th><th scope="col">Wall<br>s</th></tr></thead><tbody><tr><th scope="row">Qwen4<small>stop at 300 W · n = 3</small></th><td>1,873.82</td><td>68.44</td><td>2.138</td></tr>
+<tr><th scope="row">Devstral<small>stop at 350 W · n = 3</small></th><td>1,711.89</td><td>46.12</td><td>3.059</td></tr>
+<tr><th scope="row">Huihui<small>stop at 325 W · n = 3</small></th><td>1,383.91</td><td>67.58</td><td>2.349</td></tr>
+</tbody></table>
+<p class="annotation">Each probe produced 128 tokens. Input measures prompt processing and output measures decoding. Wall time covers a request on a running server. The interrupted Devstral attempt supplies no rate. Huihui’s first input rate was 623.64 tokens/s, compared with over 1,700 in each later probe. All three count toward the mean, and the median is 1,735.56. The rows differ in model, compression and stop threshold, so they do not rank the models.</p></section><details id="short"><summary>Individual server requests<span>9 probes</span></summary>
+<table class="timing-table" id="t11"><caption><span class="label">Table 11</span>512 input tokens per request</caption><thead><tr><th scope="col">Run</th><th scope="col">Input<br>tok/s</th><th scope="col">Output<br>tok/s</th><th scope="col">Wall<br>s</th></tr></thead><tbody><tr><th scope="row">Qwen4 1</th><td>1,759.43</td><td>69.16</td><td>2.129</td></tr>
+<tr><th scope="row">Qwen4 2</th><td>1,863.77</td><td>67.87</td><td>2.165</td></tr>
+<tr><th scope="row">Qwen4 3</th><td>1,998.27</td><td>68.29</td><td>2.118</td></tr>
+<tr><th scope="row">Devstral 1</th><td>1,436.18</td><td>46.02</td><td>3.118</td></tr>
+<tr><th scope="row">Devstral 2</th><td>1,907.84</td><td>45.72</td><td>3.049</td></tr>
+<tr><th scope="row">Devstral 3</th><td>1,791.65</td><td>46.63</td><td>3.012</td></tr>
+<tr><th scope="row">Huihui 1</th><td>623.64</td><td>66.93</td><td>2.721</td></tr>
+<tr><th scope="row">Huihui 2</th><td>1,735.56</td><td>67.03</td><td>2.192</td></tr>
+<tr><th scope="row">Huihui 3</th><td>1,792.53</td><td>68.78</td><td>2.134</td></tr>
+</tbody></table></details>
+<section id="long">
+<table class="timing-table" id="t12"><caption><span class="label">Table 12</span>Stock Qwen4 · 4,096 uncached input tokens</caption><thead><tr><th scope="col">Run</th><th scope="col">Input<br>tok/s</th><th scope="col">Output<br>tok/s</th><th scope="col">Wall<br>s</th></tr></thead><tbody><tr><th scope="row">Probe 1<small>300 W</small></th><td>2,770.35</td><td>66.30</td><td>3.420</td></tr>
+<tr><th scope="row">Probe 2<small>325 W</small></th><td>1,976.95</td><td>67.20</td><td>3.966</td></tr>
+<tr><th scope="row">Probe 3<small>325 W</small></th><td>2,748.44</td><td>67.92</td><td>3.365</td></tr>
+</tbody></table>
+<p class="annotation">The second request at 300 W stopped before completion. A fresh server at 325 W ran probes 2 and 3 using the same input token IDs. Their mean decode rate was 67.56 tokens/s. The original interruption stays in the run log.</p></section>
+<p class="next-link"><a href="#methods">Read the methods →</a></p></div><aside class="margin" aria-label="Study notes">
+<section><h2>Engine comparison</h2>
+<p>All observed rates use llama.cpp. ExLlamaV3 is planned. It has no benchmark result yet.</p><a href="#runtime">Engine status →</a></section>
+<section><h2>What changed?</h2>
+<p>Only the requested number of CPU expert layers changed in the eight engine trials. The middle two settings have one trial each. Every trial had a gap in attribution of GPU activity.</p></section>
+<section><h2>Two different timers</h2>
+<p>The engine times two separate workloads. The server takes a prompt and returns a response in one request. Neither rate tells us when a user will see text.</p><a href="#clocks">Timing definitions →</a></section>
+<section><h2>Test order</h2>
+<p>Stock Qwen4 completed practical tasks first. Devstral and Huihui ran three short probes first. Only stock Qwen4 has 4,096-token results.</p></section></aside></div></section>
+<section class="view" id="methods" aria-label="Methods" tabindex="-1"><div class="layout"><aside class="margin contents"><button class="outline" aria-controls="index" aria-expanded="false" hidden>Methods contents</button><nav id="index" aria-label="Methodology"><h2>In this section</h2><ol><li><a href="#selection">Sample and scoring</a></li><li><a href="#cache">Cache and deadlines</a></li><li><a href="#clocks">Where the clocks start and stop</a></li><li><a href="#configuration">Hardware and configuration</a></li><li><a href="#related">What the variants can tell us</a></li><li><a href="#runtime">Engine and session context</a></li><li><a href="#limits">Monitoring and exclusions</a></li><li><a href="#reproduce">What can be reproduced</a></li></ol></nav></aside><div class="primary text chapters"><h2 class="section-title">Methods</h2>
+<p class="intro">The study measures three separate outcomes. How long does a user wait, how quickly does the engine process tokens, and did the answer meet the task rubric?</p>
+<section id="selection"><h3><span>01</span>Sample and scoring</h3>
+<p>All three models received the same 12 synthetic cases, three each for tool use, chat, context and small code reviews. Each case ran once per model, serially. Two cold primers per model prepared the shared prefixes. Neither the primers nor the speed probes contributed to task scores.</p>
+<p>Each credited case earns one point. Independent offline grading used a fixed private rubric for each run. It checked tool choices and arguments, factual support, context use and findings on two defective changes and one clean change. Timing is scored separately. The simulated tools had no real effects. These examples are too few to estimate production reliability.</p></section>
+<section id="cache"><h3><span>02</span>Cache and deadlines</h3>
+<p>The runner measured the longest common token prefix (P_common) across the rendered primer and first requests in each group. This measurement was repeated for Huihui. Its recorded lengths agree with stock Qwen4. The saved hashes and token counts support the comparison, but the prefix token arrays are unavailable for independent replay.</p>
+<p>The first request is warm when its cached token count reaches or exceeds its measured shared prefix, and the prefix is positive. Extra reused tokens count. A follow-up request cannot rescue an earlier miss. Devstral’s prefixes were 333 tokens for tools and 88 for other tasks. Both Qwen4 variants had prefixes of 426 and 103.</p>
+<p>Only tool and chat tasks have a first-event limit. The denominator includes only eligible warm starts in those groups. With no eligible starts the pass rate is undefined. Completion limits apply to all 12 tasks regardless of cache state.</p>
+<p>Tool calls have 5 s for the first decision and 20 s to finish. Chat has 2 s and 15 s respectively. Context has 45 s to finish and review has 120 s. The runner also enforces separate stop limits. The JSON lists both sets of budgets.</p></section>
+<section id="clocks"><h3><span>03</span>Where the clocks start and stop</h3>
+<p>The practical timer starts after recording the case start and before building the first request. TTFT ends at the first nonempty streamed content, reasoning or tool-call fragment seen by the client. It is a client observation, distinct from the internal generation of the first token. Chat, context and review measure their first visible event at the first nonblank text received. Tool timing stops when the first complete call passes validation and the simulated callback returns. A preamble or a partial argument does not count.</p>
+<p>Completion includes every turn through the saved final reply and usage processing. The timer stops before the final case summary is written. All task clocks exclude model loading and the cold primers.</p>
+<p>For llama-bench, divide 512 prompt tokens or 128 generated tokens by the corresponding timed seconds from separate rows. These intervals exclude startup and warmup. Process wall time spans the whole child process.</p>
+<p>For server probes, prompt rate uses uncached input tokens divided by prompt seconds. Decode rate uses 127 timed intervals for 128 output tokens. Wall time spans the blocking completion request on a ready server, after preparing input IDs and before saving the response. Reported rates are arithmetic means of individual rates. Task medians use the middle of three observations, without rounding the inputs.</p></section>
+<section id="configuration"><h3><span>04</span>Hardware and configuration</h3>
+<p>One Windows desktop ran an RTX 3090 with 24 GiB of VRAM and a Ryzen 9 5950X. All three configurations used llama.cpp b13368 (7b923e60a), CUDA 12.4, 12 threads, one 8,192-token slot, batch 2,048 and microbatch 512. Sampling was greedy with seed 4242. The short engine benchmark used smaller effective contexts of 512 for prompt processing and 256 for generation.</p>
+<p>Stock Qwen4-35B-A3B used Unsloth UD-Q4_K_XL, revision 3260a77d. Huihui Qwen4 used the same format at revision cd4a6a66. Each Qwen4 server requested 12 CPU expert layers and kept token embeddings on the CPU, with thinking disabled. Devstral Small 2 24B Instruct 2512 used Unsloth Q4_K_M, revision 6e458b8a. The runtime reported all 41 layers on the GPU. The architectures, quantization, templates, placement, test order and cache state differ.</p>
+<p>This desktop had restarted unexpectedly and logged hardware errors in the days before these tests. It then ran with 12 of its 16 processor cores enabled and memory at 3600 MT/s, above the 3200 MT/s that AMD lists for this processor. No new hardware errors or restarts were recorded during the runs. The cause of the earlier faults is unknown, and a healthy machine may give different results.</p></section>
+<section id="related"><h3><span>05</span>What the variants can tell us</h3>
+<p>Huihui is a community version of Qwen4 described as “abliterated”, meaning it was modified to remove refusals. This study did not test its safety behavior. Both Qwen4 releases have the same tensor layout and matching server template hashes. The second of two weight files is byte-identical by recorded SHA-256. The first differs. The conversion recipe is unverified. Differences in timing cannot be attributed to a single model change. Equal grades on these 12 cases do not establish equivalent behavior.</p></section>
+<section id="runtime"><h3><span>06</span>Engine and session context</h3>
+<p>All reported results use llama.cpp with GGUF weights. The server reported one 8,192-token slot for every practical run. Input lengths count the cached prefix plus newly evaluated tokens on the first request. The 512- and 4,096-token speed probes were separate, uncached requests. The largest context supported by a model was outside this study.</p>
+<p>ExLlamaV3 is a planned engine comparison. No model timing, context measurement or quality grade is available for that engine. A different quantization or placement would change the whole configuration.</p></section>
+<section id="limits"><h3><span>07</span>Monitoring and exclusions</h3>
+<p>The software monitor compares sampled GPU board power with the cutoff for each attempt. Changing that cutoff did not change the card’s power settings. The server temperature limit stayed at 75 °C. The 2 s monitoring interval bound applies through shutdown. A later check finding no remaining server cannot fill a missing interval.</p>
+<p>Saved measurements survive a later interruption, with the exception recorded alongside them. An incomplete request provides no rate. Background activity or missing attribution prevents an isolated speed ranking. Samples cannot bound instantaneous peaks. No wall-meter energy, costs, long-run reliability or performance estimates are reported.</p></section>
+<section id="reproduce"><h3><span>08</span>What can be reproduced</h3>
+<p>The downloadable data include timed engine rows, individual server measurements, cache counts, deadlines, grades by group where available and source digests. These support recalculating the tables. Missing or inapplicable measures use null. A count of zero requires an observed absence.</p>
+<p>The private receipts identify the model files. No weights were rehashed on the test computer for this edition. Repeating the experiment would also require the private fixtures, runner, templates and grading material. The article omits prompts, replies, answer keys and machine identifiers.</p></section>
+<p class="next-link"><a href="#data">Inspect the run log and data →</a></p></div></div></section>
+<section class="view" id="data" aria-label="Run log and data" tabindex="-1"><div class="layout"><div class="primary">
+<table class="timing-table" id="t13"><caption><span class="label">Table 13</span>Server attempts in execution order</caption><thead><tr><th scope="col">Model</th><th scope="col">Stop<br>W</th><th scope="col">Peak<br>W</th><th scope="col">Peak<br>°C</th><th scope="col">Max gap<br>s</th></tr></thead><tbody><tr><th scope="row">Qwen4<small>Stopped</small></th><td>300</td><td>302.64</td><td>65.59</td><td>2.814</td></tr>
+<tr><th scope="row">Qwen4<small>Completed, gap at exit</small></th><td>325</td><td>297.31</td><td>62.28</td><td>2.270</td></tr>
+<tr><th scope="row">Devstral<small>Stopped</small></th><td>325</td><td>347.90</td><td>60.22</td><td>0.795</td></tr>
+<tr><th scope="row">Devstral<small>Completed</small></th><td>350</td><td>349.86</td><td>67.94</td><td>0.799</td></tr>
+<tr><th scope="row">Huihui<small>Completed</small></th><td>325</td><td>256.48</td><td>61.06</td><td>0.836</td></tr>
+</tbody></table>
+<p class="annotation">Stop is the software threshold. Power and temperature are sampled maxima, which can occur at different times. Max gap includes shutdown.</p>
+<section class="text"><h2>Qwen4 · 300 W</h2>
+<p>All 12 practical responses were saved before the speed tests. Board power peaked at 228.88 W through the final task. Three short probes and the first long probe finished. During the second long probe, a 302.64 W reading triggered shutdown. The 2.814 s sampling gap exceeded the limit. The third probe did not start.</p></section>
+<section class="text"><h2>Qwen4 · 325 W</h2>
+<p>The continuation saved two long probes without repeating any task. At exit, the monitor flagged a possible competing model without identifying it. The final 2.270 s gap also exceeded the limit. A clean shutdown was not independently confirmed for either Qwen4 run.</p></section>
+<section class="text"><h2>Devstral · 325 W</h2>
+<p>The first 512-token probe stopped at a sampled 347.90 W. No speed probe or practical case finished. This attempt contributes no throughput or quality result.</p></section>
+<section class="text"><h2>Devstral · 350 W</h2>
+<p>The next attempt sampled through shutdown with revised monitoring. It passed the recording, timing and shutdown checks. Across 40 samples during 43.14 seconds, peak board power came within 0.14 W of the cutoff. One sample had unknown attribution and one showed other activity. This short observation cannot establish sustained stability.</p></section>
+<section class="text"><h2>Huihui Qwen4 · 325 W</h2>
+<p>Three short probes and all 12 tasks completed. Across 49 samples during 63.90 seconds, power reached 256.48 W and temperature reached 61.06 °C. The longest interval was 0.836 s. One sample lacked attribution and one showed other activity. Shutdown completed cleanly. The short session offers no evidence of sustained stability.</p></section>
+<section id="download"  class="text"><h2>Data and provenance</h2>
+<ul class="file-list"><li><a href="data/measurements.json" download>Download measurements ↓</a><span>39,355 bytes · JSON</span></li><li><a href="data/SHA256SUMS" download>Download checksum ↓</a><span>SHA-256</span></li></ul>
+<p>This edition covers evidence through 17:36 Pacific on 27 December 2026 (01:36 UTC on 28 December). It incorporates the completed Devstral grade, the related Huihui run and grade, and first-token timings for all three models. This is a separate study from the <a href="/research/capacity-lab/">earlier pull-request comparison</a>.</p>
+<details class="receipts"><summary>Source fingerprints<span>SHA-256</span></summary><dl class="record"><dt>Baseline</dt><dd><code>01b9b6ecd604532f7ce92a451e7a446eb1335f6f283e12772e7da643253409e4</code></dd><dt>Sweep</dt><dd><code>2be69bc53557d651290f251b854b266c3f60cdf2f428cb82f48d090e4d788855</code></dd><dt>Pilot</dt><dd><code>b2a17d02e9fec98c2048b1aaa5d88183602b305122368b53ea1486104ea8ad24</code></dd><dt>Continuation</dt><dd><code>896041e5a6c29fce970b847b2049d392c288f3c51b7ff50be8d9922a587cf84d</code></dd><dt>Model</dt><dd><code>a23b6110e3edc911782d72a966a45238a2f9fa8a642429b6e505f542628c6898</code></dd><dt>Interruption</dt><dd><code>0b4cba92189219184bb11877e4b9b659b9340968856172fcbdf284ff77a153e2</code></dd><dt>Challenger</dt><dd><code>bacd22f67250a0ddf1b1a52fea09a53be8f2e90b72c3e582372658e00e20f38e</code></dd><dt>Repeat</dt><dd><code>7239e35c98279bfb293fed85bbf7efd22c92fdaaa120ec97b6e33986ed4e2602</code></dd><dt>Grade</dt><dd><code>6bb49e754350aaec4173bb48f2ee327c0ae999bcf42c33eaa69cff3da1c74e71</code></dd><dt>Repeat grade</dt><dd><code>4bab570c7c5b3ed2d64050ac474b1a5732e81162cc9d0f07c435293fc7564f6e</code></dd><dt>Challenger grade</dt><dd><code>c5909d0d9655353ea6801e234eeac8bff4359134c28a9aaf3c283f96ec9748ae</code></dd><dt>Runtime plan</dt><dd><code>1db1d4ee2891fe0dae8b72eadf34dd76ef40a940e2411506111b8af5b8fe8063</code></dd></dl>
+<p>Baseline and sweep refer to the engine tests. Pilot, grade and continuation cover Qwen4. Model, interruption and repeat cover Devstral. Challenger identifies Huihui. The grade records are separate from the speed records. The runtime plan contains no benchmark.</p></details></section>
+<p class="next-link"><a href="#results">Return to results →</a></p></div><aside class="margin" aria-label="Study notes">
+<section><h2>Other systems</h2>
+<p>No other computer was tested for this edition. The <a href="/research/capacity-lab/">pull-request study</a> used different tasks and hardware, so its times and scores cannot be compared with these.</p></section>
+<section><h2>Engine comparison</h2>
+<p>All observed rates use llama.cpp. ExLlamaV3 is planned. It has no benchmark result yet.</p><a href="#runtime">Engine status →</a></section>
+<section><h2>What changed?</h2>
+<p>The 300, 325 and 350 W settings belong to different attempts. The measured desktop results exclude the offline rehearsal and earlier review experiments.</p><a href="#limits">Monitoring rules →</a></section>
+<section><h2>Evidence cutoff</h2>
+<p>27 Dec 2026 · 17:36 Pacific</p><a href="#download">Inspect source records →</a></section></aside></div></section></main><footer class="wrap"><span>AI Capacity Lab <span>/</span> Local tool calls</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="offsite" aria-labelledby="offsite-title"><h2 id="offsite-title">Portfolio link</h2>
+<p>This local copy contains only the research note. The portfolio destination is <code></code>.</p><button type="button" autofocus>Return to the study</button></dialog></body></html>
