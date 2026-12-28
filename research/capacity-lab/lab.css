@@ -314,3 +314,6 @@ dialog::backdrop { background: #080d12cc; }
   #methods .chapters .formula { padding-block: 2pt; }
   #runs details { padding-bottom: 8pt; }
 }
+
+#next-round .results-table { margin-top: 1.5rem; }
+@media (max-width: 480px) { #next-round .results-table th, #next-round .results-table td { padding-left: 4px; padding-right: 4px; font-size: .8rem; } }

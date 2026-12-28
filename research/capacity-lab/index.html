@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="author" content="Christopher J Pishaki">
-  <meta name="description" content="Two models reviewed 30 pull requests. Eight known issues appeared in both reviews and 19 in at least one. Historical results, methods and reproducibility limits.">
+  <meta name="description" content="Two models reviewed 30 pull requests. A second round added four more models, with blind scores for all six. Historical results, methods and reproducibility limits.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Do two models catch the same bugs? — AI Capacity Lab</title>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
@@ -48,7 +48,7 @@
               <tr><th scope="row"><a href="#review-hosted-v1">GPT-6.1 Sol</a><small>Hosted · Codex CLI</small></th><td>14 / 30</td><td>46.7%</td><td>33.7 s</td><td class="workers">3</td></tr>
             </tbody>
           </table>
-          <p class="annotation">Each model reviewed the same 30 pull requests once on 25 December 2026. Scoring was unblinded. The tools and worker counts differed.</p>
+          <p class="annotation">Each model reviewed the same 30 pull requests once on 25 December 2026. Scoring was unblinded. The tools and worker counts differed. <a href="#next-round">Four more models and blind scores</a> are in the second round.</p>
           <figure id="overlap" aria-labelledby="fig-caption">
             <figcaption id="fig-caption"><span class="label">Figure 1</span>Where the findings overlap</figcaption>
             <div class="partition">
@@ -113,7 +113,7 @@
               <li><a href="#timing">Timing and throughput</a></li>
               <li><a href="#missing">Exclusions and missing data</a></li>
               <li><a href="#protocol">Reproduction and privacy</a></li>
-              <li><a href="#next-round">The next round</a></li>
+              <li><a href="#next-round">The second round</a></li>
             </ol>
             <a href="#results">Return to results <span aria-hidden="true">↑</span></a>
           </nav>
@@ -135,7 +135,7 @@
             <h3><span>03</span> Detection and scoring</h3>
             <p>The scorer checked whether a finding identified the fault in the reference issue. Each reviewer could earn at most one hit per pull request. Four reference issues combined several defects. A duplicate report could not raise the count, and an unrelated finding received no credit toward that issue.</p>
             <p class="formula"><strong>Detection share</strong> = reference issues identified ÷ 30</p>
-            <p>One scorer, itself an AI model (Claude), saw the model identities. No independent blind adjudication was available. The reported totals use the original calls, including the two borderline local judgments. An additional finding might be valid even if it falls outside the reference list.</p>
+            <p>One scorer, itself an AI model (Claude), saw the model identities. No independent blind adjudication was available for the first round. The reported totals use the original calls, including the two borderline local judgments. An additional finding might be valid even if it falls outside the reference list.</p>
             <p>To estimate precision, an independent reviewer would need to verify all distinct findings, including those outside the list. Estimating how often a clean pull request draws a false alarm would require clean controls. Both rates are unknown. The reviewers were never asked to implement or test a fix.</p>
           </section>
           <section id="environment">
@@ -163,11 +163,25 @@
             <p>The aggregate data support checking totals and timing arithmetic. Source snapshots, prompts, case-level labels and responses remain private. An independent reader cannot replay the full study from these aggregates.</p>
           </section>
           <section id="next-round">
-            <h3><span>08</span> The next round</h3>
-            <p>More models are being tested on the same 30 cases with the same prompt. This section describes how. Results will be added after scoring.</p>
-            <p><strong>Laptop models.</strong> They use the same review program and llama.cpp build as the Qwen4 run, with a context window of 131,072 tokens, half the size Qwen4 had. Sampling settings differ by model. A review that crashes gets one more attempt. If a disturbance outside the model ends an attempt, that attempt is replaced and the replacement is reported.</p>
+            <h3><span>08</span> The second round</h3>
+            <p>Four more models reviewed the same 30 cases with the same prompt. All six sets of answers were then scored with the model names hidden.</p>
+            <table class="results-table">
+              <caption><span class="label">Table 3</span>Second round, scored without names</caption>
+              <thead><tr><th scope="col">Reviewer</th><th scope="col">Found</th><th scope="col">Completed</th><th scope="col">Real comments</th><th scope="col">Mean time</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Claude Opus 5.6<small>Hosted · Claude Code</small></th><td>19 / 30</td><td>30 / 30</td><td>80 / 85</td><td>30 s</td></tr>
+                <tr><th scope="row">Glimmer 1.5 30B<small>Local · RTX 4090 Laptop</small></th><td>14 / 30</td><td>29 / 30</td><td>38 / 44</td><td>26 min</td></tr>
+                <tr><th scope="row">GPT-6.1 Sol<small>Hosted · first-round answers</small></th><td>14 / 30</td><td>30 / 30</td><td>47 / 53</td><td>34 s</td></tr>
+                <tr><th scope="row">Qwen4 35B<small>Local · first-round answers</small></th><td>13 / 30</td><td>30 / 30</td><td>28 / 38</td><td>7.5 min</td></tr>
+                <tr><th scope="row">North Mini Code 1.0<small>Local · RTX 4090 Laptop</small></th><td>2 / 30</td><td>28 / 30</td><td>4 / 25</td><td>11 min</td></tr>
+                <tr><th scope="row">gpt-oss-20b<small>Local · RTX 4090 Laptop</small></th><td>1 / 30</td><td>27 / 30</td><td>1 / 8</td><td>7 min</td></tr>
+              </tbody>
+            </table>
+            <p class="annotation">Found counts known issues. Real comments counts comments the scorer judged correct, including defects outside the reference list. Times cover completed reviews. Hosted models ran three reviews at a time and laptop models ran one.</p>
+            <p><strong>What it shows.</strong> Opus 5.6 found the most known issues. Glimmer, GPT-6.1 Sol and Qwen4 are too close to rank. Thirty cases, reviewed once each, are too few to settle gaps of a few issues, including the gap between Opus 5.6 and Glimmer. North Mini Code and gpt-oss-20b were far behind in this setup. The blind totals for Qwen4 and GPT-6.1 Sol match the first round: 13, 14 and eight shared.</p>
+            <p><strong>Scoring.</strong> The scorer was Claude Opus 5.5, which was not one of the reviewers. Each case had a fresh session that saw the code, the reference issue and six answers in shuffled order. It is a Claude model, as is the top-scoring reviewer, so it may favor answers written the way it writes, even without names. No person checked its verdicts. The known-issue count is firmer than the count of real comments, because only the first has a reference to compare against. A review that failed or ran out of room counts as a miss. Only lines in the requested format were scored. Two completed gpt-oss-20b answers did not follow it, and one of those was empty.</p>
+            <p><strong>Laptop models.</strong> They used the same review program and llama.cpp build as the Qwen4 run, with a context window of 131,072 tokens, half the size Qwen4 had. Some large reviews did not fit: two for North Mini Code, one for Glimmer and one for gpt-oss-20b. A larger window might have changed those. Sampling settings differed by model. A review that crashed got one more attempt; two gpt-oss-20b reviews crashed twice. One other gpt-oss-20b review was interrupted by the monitoring script and replaced.</p>
             <p><strong>Claude Opus 5.6.</strong> It ran inside Claude Code 2.1.346 at medium effort, three reviews at a time. Each review was a new session that could read and search one case folder and nothing else. Project instructions, saved memory and installed extensions were switched off. Claude Code adds its own system instructions, which the laptop models do not receive.</p>
-            <p><strong>Scoring.</strong> A separate session will score every model that reviewed all 30 cases, including new scores for the two on this page. It will not see the model names. The scorer is also a Claude model, so it may favor answers written the way it writes, even without names. A review that fails or runs out of room stays in the 30 and counts as a miss.</p>
             <p><strong>Case rotation.</strong> The cases and the answer key are not published. A published case could end up in a model&rsquo;s training data, and a later score would then partly measure memory. Cases will be replaced over time, and scores from different sets will not be compared directly.</p>
           </section>
           <p class="next-link"><a href="#runs">Inspect the run log <span aria-hidden="true">→</span></a></p>
@@ -224,7 +238,7 @@
       <div class="layout">
         <div class="primary text" id="manifest">
           <h2 class="section-title">Data &amp; revisions</h2>
-          <p class="intro">The aggregate file contains two historical observations and their overlap. It contains no individual review outputs.</p>
+          <p class="intro">The aggregate file contains two historical observations and their overlap. It contains no individual review outputs. Second-round totals appear only on the page.</p>
           <ul class="file-list">
             <li><a href="data/v5.json" download>Download aggregate JSON ↓</a><span>5,686 bytes</span></li>
             <li><a href="data/SHA256SUMS" download>Download SHA-256 checksum ↓</a><span>Plain text</span></li>
@@ -241,6 +255,7 @@
           </section>
           <section class="record-block" id="revisions">
             <h3>Revision history</h3>
+            <p><strong>27 December 2026.</strong> Second round. Added results for four more models and blind scores for all six. First-round results are unchanged.</p>
             <p><strong>27 December 2026.</strong> Methodology update. Added how the next round is run and scored, the kinds of projects the cases come from, and the fact that the first scorer was an AI model. No results changed.</p>
             <p><strong>26 December 2026.</strong> First published edition.</p>
           </section>
