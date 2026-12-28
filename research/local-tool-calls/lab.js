@@ -52,12 +52,12 @@
   for (const element of document.querySelectorAll('main [id]')) {
     routes.set('#' + element.id, element);
   }
-  let current = byId('results');
+  let current = byId('reviews');
   function render(initial = false) {
     const target = routes.get(location.hash);
     const next = target?.closest('.view');
     if (next) current = next;
-    else if (!target) current = byId('results');
+    else if (!target) current = byId('reviews');
     views.forEach(view => { view.hidden = view !== current; });
     for (const link of sections) {
       if (link.hash === '#' + current.id) link.setAttribute('aria-current','page');
@@ -97,4 +97,17 @@
     closed.forEach(el => {el.open = false;});
     closed = [];
   });
+})();
+
+(() => {
+ const choose=document.querySelector('#choose-review');
+ const panels=[...document.querySelectorAll('.rv-panel')];
+ const buttons=[...choose.querySelectorAll('button')];
+ const show=selected=>{
+   buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===selected)));
+   panels.forEach(panel=>panel.hidden=panel.id!==selected.getAttribute('aria-controls'));
+ };
+ buttons.forEach(button=>button.addEventListener('click',()=>show(button)));
+ choose.hidden=false;
+ show(buttons[0]);
 })();
