@@ -113,6 +113,7 @@
               <li><a href="#timing">Timing and throughput</a></li>
               <li><a href="#missing">Exclusions and missing data</a></li>
               <li><a href="#protocol">Reproduction and privacy</a></li>
+              <li><a href="#next-round">The next round</a></li>
             </ol>
             <a href="#results">Return to results <span aria-hidden="true">↑</span></a>
           </nav>
@@ -122,7 +123,7 @@
           <p class="intro">The unit of analysis is a pull request with one previously identified issue. Each model had one opportunity to report that issue in a read-only review.</p>
           <section id="selection">
             <h3><span>01</span> Sample and selection</h3>
-            <p>The study used an existing set of 30 pull requests across 12 repositories. Most reference issues came from earlier review comments that the author addressed in subsequent fixes. Every case had a known issue, so the sample favors defects that an earlier reviewer could find.</p>
+            <p>The study used an existing set of 30 pull requests across 12 repositories. They are real changes to apps, games and developer tools. Most reference issues came from earlier review comments that the author addressed in subsequent fixes. Every case had a known issue, so the sample favors defects that an earlier reviewer could find.</p>
             <p>There is no record of random sampling. There were no clean pull requests to test whether a reviewer would raise an alarm on an unaffected change. Some material was public. Prior exposure during training is unknown.</p>
           </section>
           <section id="inputs">
@@ -134,7 +135,7 @@
             <h3><span>03</span> Detection and scoring</h3>
             <p>The scorer checked whether a finding identified the fault in the reference issue. Each reviewer could earn at most one hit per pull request. Four reference issues combined several defects. A duplicate report could not raise the count, and an unrelated finding received no credit toward that issue.</p>
             <p class="formula"><strong>Detection share</strong> = reference issues identified ÷ 30</p>
-            <p>One scorer saw the model identities. No independent blind adjudication was available. The reported totals use the original calls, including the two borderline local judgments. An additional finding might be valid even if it falls outside the reference list.</p>
+            <p>One scorer, itself an AI model (Claude), saw the model identities. No independent blind adjudication was available. The reported totals use the original calls, including the two borderline local judgments. An additional finding might be valid even if it falls outside the reference list.</p>
             <p>To estimate precision, an independent reviewer would need to verify all distinct findings, including those outside the list. Estimating how often a clean pull request draws a false alarm would require clean controls. Both rates are unknown. The reviewers were never asked to implement or test a fix.</p>
           </section>
           <section id="environment">
@@ -160,6 +161,14 @@
             <p>A repeat on another PC could reuse the verified model files, review program, prompt and 30 input sets. The original random seeds are missing, and actual placement of model weights across CPU and GPU was not recorded for every review.</p>
             <p>It would compare two whole systems. A strictly matched study would need fresh controlled runs with fixed settings, placement, seeds, timing boundaries and worker counts. To compare quality, independent reviewers would need both sets of responses with model identities hidden. They would apply a fixed rubric and settle disagreements before learning which system produced each response.</p>
             <p>The aggregate data support checking totals and timing arithmetic. Source snapshots, prompts, case-level labels and responses remain private. An independent reader cannot replay the full study from these aggregates.</p>
+          </section>
+          <section id="next-round">
+            <h3><span>08</span> The next round</h3>
+            <p>More models are being tested on the same 30 cases with the same prompt. This section describes how. Results will be added after scoring.</p>
+            <p><strong>Laptop models.</strong> They use the same review program and llama.cpp build as the Qwen4 run, with a context window of 131,072 tokens, half the size Qwen4 had. Sampling settings differ by model. A review that crashes gets one more attempt. If a disturbance outside the model ends an attempt, that attempt is replaced and the replacement is reported.</p>
+            <p><strong>Claude Opus 5.6.</strong> It ran inside Claude Code 2.1.346 at medium effort, three reviews at a time. Each review was a new session that could read and search one case folder and nothing else. Project instructions, saved memory and installed extensions were switched off. Claude Code adds its own system instructions, which the laptop models do not receive.</p>
+            <p><strong>Scoring.</strong> A separate session will score every model that reviewed all 30 cases, including new scores for the two on this page. It will not see the model names. The scorer is also a Claude model, so it may favor answers written the way it writes, even without names. A review that fails or runs out of room stays in the 30 and counts as a miss.</p>
+            <p><strong>Case rotation.</strong> The cases and the answer key are not published. A published case could end up in a model&rsquo;s training data, and a later score would then partly measure memory. Cases will be replaced over time, and scores from different sets will not be compared directly.</p>
           </section>
           <p class="next-link"><a href="#runs">Inspect the run log <span aria-hidden="true">→</span></a></p>
         </div>
@@ -232,7 +241,8 @@
           </section>
           <section class="record-block" id="revisions">
             <h3>Revision history</h3>
-            <p>This is the first published edition. Corrections will be listed here.</p>
+            <p><strong>27 December 2026.</strong> Methodology update. Added how the next round is run and scored, the kinds of projects the cases come from, and the fact that the first scorer was an AI model. No results changed.</p>
+            <p><strong>26 December 2026.</strong> First published edition.</p>
           </section>
           <p class="next-link"><a href="#results">Return to results <span aria-hidden="true">↑</span></a></p>
         </div>
